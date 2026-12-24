@@ -78,6 +78,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 #bk{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
 #bk[hidden]{display:none}
 #ai,#inst{display:none!important}
+.dfield{position:relative;display:flex;gap:6px;align-items:center}.dfield input[type=text]{flex:1;min-width:0}.dpk{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}.calc .dnat,.dnat{position:absolute;right:0;bottom:0;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none;border:0;padding:0}
 .ask textarea{width:100%;box-sizing:border-box;font:16px Montserrat,sans-serif;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:84px}
 .askb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.askb button{font:700 15px Montserrat,sans-serif;border:0;border-radius:99px;padding:10px 22px;min-height:44px;background:#d0df32;color:#1a33a0;cursor:pointer}.askb button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.askb button:disabled{opacity:.6;cursor:wait}
 #askl{display:flex;flex-direction:column;gap:12px;margin:16px 0}
@@ -299,7 +300,7 @@ function home(){
     return `<td title="${a} cita ${v} veces a ${b}"><div style="background:${same?'transparent':t<.34?'var(--mx1)':t<.67?'var(--mx2)':'var(--mx3)'};color:${same?'var(--ink)':t<.67?'#1a33a0':'var(--mx3t)'}${same?';border:1px solid var(--line)':''}">${v}</div></td>`};
   out.innerHTML=`<div class="home"><p class="crumb">Inicio</p><h2>${IDX.reduce((a,d)=>a+d.count,0).toLocaleString('es-MX')} artículos y reglas, ${total.toLocaleString('es-MX')} citas entre ellos</h2>
   <p class="meta">Abre una ley o busca arriba. En cada artículo verás a qué cita y quién lo cita.</p>
-  ${GROUPS.map(g=>`<h3 class="ui" style="font-size:15px;margin:22px 0 0">${g}</h3><div class="grid">`+IDX.filter(d=>d.group===g).map(d=>`<a class="card" href="#${d.code}"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Últ. reforma DOF '+esc(d.reform)):''}</small></a>`).join('')+'</div>').join('')}
+  ${GROUPS.map(g=>`<h3 class="ui" style="font-size:15px;margin:22px 0 0">${g}</h3><div class="grid">`+IDX.filter(d=>d.group===g).map(d=>`<a class="card" href="#${d.code}"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(fdr(d.reform)):'Últ. reforma DOF '+esc(fdr(d.reform))):''}</small></a>`).join('')+'</div>').join('')}
   <h3 class="ui" style="font-size:18px;margin:10px 0 4px">Quién cita a quién</h3>
   <p class="legend">Fila = ordenamiento que cita; columna = el citado. Más oscuro, más citas. La diagonal son citas internas.</p>
   <div class="scroll"><table class="mx"><thead><tr><th></th>${codes.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${codes.map(a=>`<tr><th class="r">${a}</th>${codes.map(b=>cell(a,b)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
@@ -369,7 +370,7 @@ async function showItem(c,i,hl){
   <div class="art"><div><div class="txt">${paras(it.x,hl,it.l)}${it.r?`<p class="n" style="text-align:left">Referencias: ${rich(it.r,it.lr)}</p>`:''}</div>
   <div class="pn">${prev?`<a href="#${c}-i${i-1}">← ${esc(prev.n)}</a>`:'<span></span>'}${next?`<a href="#${c}-i${i+1}">${esc(next.n)} →</a>`:''}</div>
   ${(c==='LISR'||c==='LFD')?`<p class="src" style="color:var(--ink)">Este texto ya incluye la reforma publicada en el DOF el 13-11-2026, que entra en vigor el 1 de enero de 2027. Sus disposiciones transitorias están en <a href="#D${c}2027">el decreto</a>.</p>`:''}
-  <p class="src">Fuente: <a href="${esc(d.url)}" rel="noopener">${esc(d.name)}, PDF oficial</a>. ${(d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Última reforma DOF '+esc(d.reform)}</p></div>
+  <p class="src">Fuente: <a href="${esc(d.url)}" rel="noopener">${esc(d.name)}, PDF oficial</a>. ${(d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(fdr(d.reform)):'Última reforma DOF '+esc(fdr(d.reform))}</p></div>
   <aside class="conc"><h3>Concordancias</h3>${mini(id,outs,ins)}
   <h3>Cita a <small>${outs.length}</small></h3>${grp(outs)}
   <h3>Citado por <small>${ins.length}</small></h3>${grp(ins)}
@@ -597,7 +598,16 @@ let IND=null,ITAB='tc';
 const fm=(v,d=2)=>v==null?'—':v.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const ym=k=>{const [y,m]=k.split('-');return MES[m-1]+' '+y};
-const dlab=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MES[m-1]} ${y}`};
+const dlab=d=>{const [y,m,dd]=d.split('-');return `${dd}/${m}/${y}`};
+const fdt=s=>String(s||'').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1');
+const fdr=s=>String(s||'').replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g,'$1/$2/$3');
+function dateField(id,v,min,max){return `<span class="dfield"><input type="text" id="${id}_t" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" value="${dlab(v)}" aria-label="Fecha (dd/mm/aaaa)"><button type="button" class="dpk" data-for="${id}" aria-label="Abrir calendario">📅</button><input type="date" id="${id}" value="${v}" min="${min}" max="${max}" tabindex="-1" aria-hidden="true" class="dnat"></span>`}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id&&t.id.endsWith('_t')){let v=t.value.replace(/[^\d]/g,'').slice(0,8);t.value=v.length>4?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>2?v.slice(0,2)+'/'+v.slice(2):v;
+    const m=t.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);const n=document.getElementById(t.id.slice(0,-2));
+    if(m&&n){const iso=`${m[3]}-${m[2]}-${m[1]}`;if(!isNaN(new Date(iso))){n.value=(n.max&&iso>n.max)?n.max:(n.min&&iso<n.min)?n.min:iso;n.dispatchEvent(new Event('input',{bubbles:false}))}}}
+  else if(t.classList&&t.classList.contains('dnat')){const tx=document.getElementById(t.id+'_t');if(tx&&t.value)tx.value=dlab(t.value)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dpk');if(!b)return;const n=document.getElementById(b.dataset.for);try{n.showPicker()}catch(_){n.focus()}});
 const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 function line(svg,pts,fmt){
   const W=svg.clientWidth,H=svg.clientHeight,p={l:46,r:12,t:12,b:24};if(!pts.length)return;
@@ -613,7 +623,7 @@ async function showInd(tab){
   if(tab)ITAB=tab;
   if(!IND){out.innerHTML='<p class="ui">Cargando indicadores…</p>';IND=await getJSON('data/indicadores.json')}
   if(!FINT[ITAB])ITAB='tc';
-  out.innerHTML=`<p class="crumb"><a href="#indicadores">Indicadores</a> › ${FINT[ITAB]}</p><h2>Indicadores</h2><p class="meta">Indicadores actualizados ${esc(IND.actualizado||'')} · Banxico, INEGI, CONASAMI e INFONAVIT</p>
+  out.innerHTML=`<p class="crumb"><a href="#indicadores">Indicadores</a> › ${FINT[ITAB]}</p><h2>Indicadores</h2><p class="meta">Indicadores actualizados ${esc(fdt(IND.actualizado))} · Banxico, INEGI, CONASAMI e INFONAVIT</p>
   <div class="tabs" role="tablist">${Object.entries(FINT).map(([k,v])=>`<button data-t="${k}" class="${k===ITAB?'on':''}" role="tab" aria-selected="${k===ITAB}">${v}</button>`).join('')}</div><div id="ib"></div>`;
   out.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash='fin-'+b.dataset.t});
   await ({tc:indTC,mon:indTC,inpc:indINPC,uma:indUMA,sm:indSM,umi:indUMI})[ITAB]();
@@ -628,7 +638,7 @@ async function indTC(){
   const rows=[...R.entries()].sort((a,b)=>a[0]<b[0]?-1:1),last=rows[rows.length-1][0];
   const at=(d,c)=>{for(let i=rows.length-1;i>=0;i--){if(rows[i][0]<=d&&rows[i][1][c]!=null)return [rows[i][0],rows[i][1][c]]}return null};
   const sol=d=>{const p=FX.filter(x=>x[0]<=d&&x[1][2]!=null).pop();return p?[p[0],p[1][2]]:null};
-  $('#ib').innerHTML=`<div class="calc"><label>Moneda<select id="tcc">${C.map(c=>`<option value="${c}" ${c===TCUR?'selected':''}>${esc(MONN[c][0])} (${c})</option>`).join('')}</select></label><label>Fecha<input type="date" id="td" value="${last}" min="${rows[0][0]}" max="${last}"></label><label>Monto (opcional)<input id="tm2" inputmode="decimal" placeholder="0.00"></label><div class="big" id="tr"></div></div>
+  $('#ib').innerHTML=`<div class="calc"><label>Moneda<select id="tcc">${C.map(c=>`<option value="${c}" ${c===TCUR?'selected':''}>${esc(MONN[c][0])} (${c})</option>`).join('')}</select></label><label>Fecha${dateField('td',last,rows[0][0],last)}</label><label>Monto (opcional)<input id="tm2" inputmode="decimal" placeholder="0.00"></label><div class="big" id="tr"></div></div>
   <h3 class="ui" style="font-size:16px" id="cht"></h3><div class="chart"><svg id="ich" role="img" aria-label="Gráfica del tipo de cambio"></svg></div>
   <h3 class="ui" style="font-size:16px">Pesos por unidad de cada moneda</h3><div class="scroll"><table class="t"><thead><tr><th>Fecha</th>${C.map(c=>`<th class="r" title="${esc(MONN[c][0])}">${c}</th>`).join('')}</tr></thead><tbody id="tm"></tbody></table></div>
   <p class="note">Dólar (USD): FIX que determina Banxico cada día hábil y publica en el DOF el día hábil siguiente; para efectos fiscales (art. 20 del CFF) se usa el publicado en el DOF el día anterior a la causación, que es el tipo “para solventar obligaciones”. Euro, libra, yen y yuan: cotización diaria de Banxico de las divisas de la canasta del DEG; dólar canadiense: cotización diaria de Banxico. Estas otras monedas Banxico las publica con fines informativos, sin carácter oficial; para efectos fiscales su equivalencia se calcula multiplicando el tipo de cambio del dólar por la equivalencia de esa moneda en dólares que Banxico publica cada mes en el DOF. Fuente: <a href="${esc(IND.fuentes.fix)}">Banxico</a>.</p>`;
