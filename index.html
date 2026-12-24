@@ -310,7 +310,7 @@ function nav(){
 }
 
 let AVISOS=[];
-fetch('data/avisos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.avisos)&&j.avisos.length){AVISOS=j.avisos;window.dispatchEvent(new HashChangeEvent('hashchange'))}}).catch(()=>{});
+false&&fetch('data/avisos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.avisos)&&j.avisos.length){AVISOS=j.avisos;window.dispatchEvent(new HashChangeEvent('hashchange'))}}).catch(()=>{});
 function aviso(code){const L=AVISOS.filter(a=>!code||a.code===code);if(!L.length)return '';
   return `<div class="aviso" role="note"><b>⚠ ${code?'Reforma pendiente de cargar':'Reformas pendientes de cargar en la app'}</b>${L.map(a=>`<p>${esc(a.mensaje)} <a href="${esc(/^https:\/\//.test(a.url)?a.url:'#')}" rel="noopener">Ver fuente</a></p>`).join('')}<p class="avn">Mientras se actualiza, consulta el texto vigente en la fuente oficial.</p></div>`}
 function home(){
