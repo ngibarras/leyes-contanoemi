@@ -78,6 +78,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 #bk{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
 #bk[hidden]{display:none}
 #ai,#inst{display:none!important}
+.aviso{background:#ff6422;color:#1a33a0;border-radius:16px;padding:12px 16px;margin:12px 0}.aviso b{font-weight:800}.aviso p{margin:6px 0 0}.aviso a{color:#1a33a0;font-weight:700}.aviso .avn{font-size:14px}
 .dfield{position:relative;display:flex;gap:6px;align-items:center}.dfield input[type=text]{flex:1;min-width:0}.dpk{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}.calc .dnat,.dnat{position:absolute;right:0;bottom:0;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none;border:0;padding:0}
 .ask textarea{width:100%;box-sizing:border-box;font:16px Montserrat,sans-serif;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:84px}
 .askb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.askb button{font:700 15px Montserrat,sans-serif;border:0;border-radius:99px;padding:10px 22px;min-height:44px;background:#d0df32;color:#1a33a0;cursor:pointer}.askb button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.askb button:disabled{opacity:.6;cursor:wait}
@@ -292,6 +293,10 @@ function nav(){
   $('#lawsel').innerHTML='<option value="">Elegir ley o reglamento…</option>'+GROUPS.map(g=>`<optgroup label="${g}">`+IDX.filter(d=>d.group===g).map(d=>`<option value="${d.code}" ${d.code===cur?'selected':''}>${esc(d.code)} · ${esc(d.name)}</option>`).join('')+'</optgroup>').join('');
 }
 
+let AVISOS=[];
+fetch('data/avisos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.avisos)&&j.avisos.length){AVISOS=j.avisos;window.dispatchEvent(new HashChangeEvent('hashchange'))}}).catch(()=>{});
+function aviso(code){const L=AVISOS.filter(a=>!code||a.code===code);if(!L.length)return '';
+  return `<div class="aviso" role="note"><b>⚠ ${code?'Reforma pendiente de cargar':'Reformas pendientes de cargar en la app'}</b>${L.map(a=>`<p>${esc(a.mensaje)} <a href="${esc(/^https:\/\//.test(a.url)?a.url:'#')}" rel="noopener">Ver fuente</a></p>`).join('')}<p class="avn">Mientras se actualiza, consulta el texto vigente en la fuente oficial.</p></div>`}
 function home(){
   const codes=IDX.map(d=>d.code), M={};let mx=1;
   for(const [a,bs] of Object.entries(REFS)){const ca=a.split('|')[0];for(const b of bs){const cb=b.split('|')[0];const key=ca+'>'+cb;M[key]=(M[key]||0)+1;if(ca!==cb)mx=Math.max(mx,M[key])}}
@@ -299,7 +304,7 @@ function home(){
   const cell=(a,b)=>{const v=M[a+'>'+b]||0;if(!v)return '<td></td>';const t=Math.min(1,Math.sqrt(v/mx));const same=a===b;
     return `<td title="${a} cita ${v} veces a ${b}"><div style="background:${same?'transparent':t<.34?'var(--mx1)':t<.67?'var(--mx2)':'var(--mx3)'};color:${same?'var(--ink)':t<.67?'#1a33a0':'var(--mx3t)'}${same?';border:1px solid var(--line)':''}">${v}</div></td>`};
   out.innerHTML=`<div class="home"><p class="crumb">Inicio</p><h2>${IDX.reduce((a,d)=>a+d.count,0).toLocaleString('es-MX')} artículos y reglas, ${total.toLocaleString('es-MX')} citas entre ellos</h2>
-  <p class="meta">Abre una ley o busca arriba. En cada artículo verás a qué cita y quién lo cita.</p>
+  <p class="meta">Abre una ley o busca arriba. En cada artículo verás a qué cita y quién lo cita.</p>${aviso()}
   ${GROUPS.map(g=>`<h3 class="ui" style="font-size:15px;margin:22px 0 0">${g}</h3><div class="grid">`+IDX.filter(d=>d.group===g).map(d=>`<a class="card" href="#${d.code}"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(fdr(d.reform)):'Últ. reforma DOF '+esc(fdr(d.reform))):''}</small></a>`).join('')+'</div>').join('')}
   <h3 class="ui" style="font-size:18px;margin:10px 0 4px">Quién cita a quién</h3>
   <p class="legend">Fila = ordenamiento que cita; columna = el citado. Más oscuro, más citas. La diagonal son citas internas.</p>
@@ -310,7 +315,7 @@ async function showLaw(c,filter=''){
   out.innerHTML='<p class="ui">Cargando '+esc(c)+'…</p>';
   const d=await law(c);
   const head=`<p class="crumb"><a href="#">Inicio</a> › ${esc(d.group)}</p><h2>${esc(d.name)}</h2><p class="meta">${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Última reforma DOF '+esc(d.reform)):''} · <a href="${esc(d.url)}" rel="noopener">PDF oficial</a></p>`;
-  out.innerHTML=head+`<div class="toc"><input id="tf" type="search" placeholder="Filtrar por número o palabra en esta ${d.kind==='regla'?'resolución':'ley'}" value="${esc(filter)}" aria-label="Filtrar"><div id="tl"></div></div>`;
+  out.innerHTML=head+aviso(c)+`<div class="toc"><input id="tf" type="search" placeholder="Filtrar por número o palabra en esta ${d.kind==='regla'?'resolución':'ley'}" value="${esc(filter)}" aria-label="Filtrar"><div id="tl"></div></div>`;
   const draw=()=>{const f=fold($('#tf').value.trim());let last='',h='',n=0;
     d.items.forEach((it,i)=>{if(f&&!fold(it.n+' '+(it.t||'')+' '+it.x).includes(f))return;n++;
       if(it.h!==last){last=it.h;h+=`<div class="hd">${esc(it.h)}</div>`}
@@ -370,7 +375,7 @@ async function showItem(c,i,hl){
   <div class="art"><div><div class="txt">${paras(it.x,hl,it.l)}${it.r?`<p class="n" style="text-align:left">Referencias: ${rich(it.r,it.lr)}</p>`:''}</div>
   <div class="pn">${prev?`<a href="#${c}-i${i-1}">← ${esc(prev.n)}</a>`:'<span></span>'}${next?`<a href="#${c}-i${i+1}">${esc(next.n)} →</a>`:''}</div>
   ${(c==='LISR'||c==='LFD')?`<p class="src" style="color:var(--ink)">Este texto ya incluye la reforma publicada en el DOF el 13-11-2026, que entra en vigor el 1 de enero de 2027. Sus disposiciones transitorias están en <a href="#D${c}2027">el decreto</a>.</p>`:''}
-  <p class="src">Fuente: <a href="${esc(d.url)}" rel="noopener">${esc(d.name)}, PDF oficial</a>. ${(d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(fdr(d.reform)):'Última reforma DOF '+esc(fdr(d.reform))}</p></div>
+  ${aviso(c)}<p class="src">Fuente: <a href="${esc(d.url)}" rel="noopener">${esc(d.name)}, PDF oficial</a>. ${(d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(fdr(d.reform)):'Última reforma DOF '+esc(fdr(d.reform))}</p></div>
   <aside class="conc"><h3>Concordancias</h3>${mini(id,outs,ins)}
   <h3>Cita a <small>${outs.length}</small></h3>${grp(outs)}
   <h3>Citado por <small>${ins.length}</small></h3>${grp(ins)}

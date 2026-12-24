@@ -1,4 +1,4 @@
-name: Actualizar indicadores
+name: Actualizar indicadores y vigilar reformas
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   actualizar:
@@ -23,14 +24,25 @@ jobs:
         run: python3 tools/actualizar_indicadores.py data/indicadores.json tools/valores_anuales.json
       - name: Otras monedas
         run: python3 tools/actualizar_monedas.py data/monedas.json
+      - name: Vigilar reformas (Diputados y SAT)
+        run: python3 tools/vigilar_reformas.py
+      - name: Avisar por correo si hay reformas nuevas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s nuevos_avisos.md ]; then
+            { echo "Se detectaron reformas publicadas que todavía no están en la app de leyes:"; echo; cat nuevos_avisos.md; echo; echo "Pídele a Claude que cargue el texto nuevo. El aviso desaparece de la página cuando la app se actualiza."; } > cuerpo.md
+            gh issue create --title "⚠ Reforma pendiente de cargar ($(date -u +%d/%m/%Y))" --body-file cuerpo.md --assignee "${{ github.repository_owner }}"
+          fi
+          rm -f nuevos_avisos.md cuerpo.md
       - name: Guardar cambios
         run: |
           git config user.name "Actualizador Conta Noemí"
           git config user.email "hola@contanoemi.mx"
-          git add data/indicadores.json data/monedas.json
+          git add data/indicadores.json data/monedas.json data/avisos.json tools/base_reformas.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
-            git commit -m "Indicadores al $(date -u +%Y-%m-%d)"
+            git commit -m "Indicadores y avisos al $(date -u +%Y-%m-%d)"
             git push
           fi
