@@ -78,6 +78,22 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 #bk{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
 #bk[hidden]{display:none}
 #ai,#inst{display:none!important}
+#gate{position:fixed;inset:0;z-index:80;background:#1a33a0;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#gate.on{display:flex}
+#gate .gbox{background:#f5f0e6;color:#1a33a0;border-radius:24px;max-width:440px;width:100%;padding:24px 22px;border:2px solid #d0df32}
+#gate h2{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;line-height:1.15;margin:6px 0 8px}
+#gate .gk{font-family:Pacifico,cursive;font-size:22px;color:#1a33a0}
+#gate p{margin:6px 0 12px;font-size:15px;line-height:1.5}
+#gate label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+#gate input[type=text],#gate input[type=tel]{width:100%;box-sizing:border-box;min-height:46px;border:2px solid #8fa2ec;border-radius:12px;padding:8px 12px;font:16px Montserrat,sans-serif;background:#f5f0e6;color:#1a33a0}
+#gate .gw{display:flex;gap:6px;align-items:center}#gate .gw span{font-weight:700}
+#gate .gchk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:12px 0}#gate .gchk input{width:20px;height:20px;margin-top:2px}
+#gate button{width:100%;min-height:48px;border:0;border-radius:99px;background:#1a33a0;color:#f5f0e6;font:800 16px Montserrat,sans-serif;cursor:pointer;margin-top:6px}
+#gate button:disabled{opacity:.6}
+#gate a.gig{display:flex;justify-content:center;align-items:center;text-align:center;padding:8px 14px;gap:8px;min-height:44px;border-radius:99px;background:#d0df32;color:#1a33a0;font-weight:800;text-decoration:none;margin-top:10px}
+#gate .gerr{color:#1a33a0;background:#f7b8d9;border-radius:10px;padding:6px 10px;font-size:14px;display:none;margin-top:8px}
+#gate a{color:#1a33a0}
+
 .aviso{background:#ff6422;color:#1a33a0;border-radius:16px;padding:12px 16px;margin:12px 0}.aviso b{font-weight:800}.aviso p{margin:6px 0 0}.aviso a{color:#1a33a0;font-weight:700}.aviso .avn{font-size:14px}
 .dfield{position:relative;display:flex;gap:6px;align-items:center}.dfield input[type=text]{flex:1;min-width:0}.dpk{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}.calc .dnat,.dnat{position:absolute;right:0;bottom:0;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none;border:0;padding:0}
 .ask textarea{width:100%;box-sizing:border-box;font:16px Montserrat,sans-serif;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:84px}
@@ -216,7 +232,7 @@ footer .wrap{max-width:1240px;margin:0 auto}
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="box"><div class="ph"><button id="pback" aria-label="Volver" hidden>←</button><h3 id="pt"></h3><button id="px" aria-label="Cerrar">✕</button></div><div class="pb txt" id="pbody"></div><div class="pf" id="pfoot"></div></div></div>
 <button id="ffb" type="button" aria-label="Buscar en esta página" title="Buscar en esta página (Ctrl+F)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <div id="ff" role="search" hidden><input id="ffi" type="search" placeholder="Buscar en esta página" aria-label="Buscar en esta página" autocomplete="off"><span id="ffc">0/0</span><button id="ffp" type="button" aria-label="Anterior">↑</button><button id="ffn" type="button" aria-label="Siguiente">↓</button><button id="ffx" type="button" aria-label="Cerrar">✕</button></div>
-<footer class="band"><div class="wrap"><p style="margin:0 0 8px;color:var(--ink);font-size:15px"><span class="iso" aria-hidden="true"></span><span class="firma">Conta Noemí</span> · Despacho contable · <a href="https://contanoemi.mx">contanoemi.mx</a> · <a href="mailto:hola@contanoemi.mx">hola@contanoemi.mx</a></p>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px;color:var(--ink);font-size:15px"><span class="iso" aria-hidden="true"></span><span class="firma">Conta Noemí</span> · Despacho contable · <a href="https://contanoemi.mx">contanoemi.mx</a> · <a href="mailto:hola@contanoemi.mx">hola@contanoemi.mx</a> · <a href="aviso.html">Aviso de privacidad</a></p>
 Textos tomados de los PDF oficiales de la Cámara de Diputados (leyes y reglamentos) y del SAT (RMF y RGCE compiladas). Las citas entre artículos se detectaron de forma automática y pueden tener omisiones. Para fines legales, consulta siempre la publicación del DOF.
 </div></footer>
 
@@ -868,6 +884,36 @@ out.addEventListener('click',e=>{const a=e.target.closest('a[data-hl]');if(a)HL=
   }catch(e){out.innerHTML='<p class="empty">No se pudo cargar el índice. Recarga la página.</p>'}
 })();
 }
+</script>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtit"><div class="gbox">
+<span class="gk">¡Sigue consultando!</span>
+<h2 id="gtit">Ya usaste tus 3 consultas libres</h2>
+<p>Déjanos tu WhatsApp y sigue usando la app gratis. Te enviaremos tips fiscales y novedades de Conta Noemí.</p>
+<form id="gform" novalidate>
+<label for="gnom">Nombre</label><input type="text" id="gnom" autocomplete="name" maxlength="80" required>
+<label for="gtel">WhatsApp (10 dígitos)</label><div class="gw"><span>+52</span><input type="tel" id="gtel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="6691234567" required></div>
+<div class="gchk"><input type="checkbox" id="gok" required><label for="gok" style="margin:0;font-weight:400">Leí y acepto el <a href="aviso.html" target="_blank" rel="noopener">aviso de privacidad</a>.</label></div>
+<button type="submit" id="gbtn">Seguir consultando</button>
+<div class="gerr" id="gerr"></div>
+</form>
+<a class="gig" href="https://www.instagram.com/contanoemi/" target="_blank" rel="noopener">Síguenos en Instagram @contanoemi</a>
+</div></div>
+<script>
+(()=>{const URL_REG='https://script.google.com/macros/s/AKfycbw5WPQzQrfbf3DJwuuKlRsztuOqP6JzmzTHjOgaBcNT1WfDt31T7lenK4eRMld_Y7_A/exec',LIM=3;
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return '1'}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const g=document.getElementById('gate');
+ const esConsulta=h=>/-i\d|-x|^buscar$|^cat-|^fin-/.test(h);
+ function revisar(){if(get('cnReg')==='1')return;const h=location.hash.slice(1);if(!esConsulta(h))return;
+   const n=(+get('cnCons')||0)+1;set('cnCons',String(n));if(n>LIM){g.classList.add('on');setTimeout(()=>document.getElementById('gnom').focus(),50)}}
+ window.addEventListener('hashchange',revisar);revisar();
+ document.getElementById('gform').addEventListener('submit',async e=>{e.preventDefault();
+   const nom=document.getElementById('gnom').value.trim(),tel=document.getElementById('gtel').value.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,''),ok=document.getElementById('gok').checked,err=document.getElementById('gerr');
+   const m=!nom?'Escribe tu nombre.':tel.length!==10?'Escribe tu WhatsApp a 10 dígitos.':!ok?'Para continuar, acepta el aviso de privacidad.':'';
+   if(m){err.textContent=m;err.style.display='block';return}
+   err.style.display='none';const b=document.getElementById('gbtn');b.disabled=true;b.textContent='Guardando…';
+   try{await fetch(URL_REG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre:nom,whatsapp:tel,pagina:location.hash.slice(1)||'inicio'})})}catch(_){}
+   set('cnReg','1');g.classList.remove('on');b.disabled=false;b.textContent='Seguir consultando'});
+})();
 </script>
 </body>
 </html>
