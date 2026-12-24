@@ -83,7 +83,7 @@ def main():
         if pub > cargada:
             avisos.append({'id': f"{d['code']}-{pub.isoformat()}", 'code': d['code'], 'nombre': d['name'],
                            'tipo': 'reforma',
-                           'mensaje': f"{d['name']}: la Cámara de Diputados publica una reforma del DOF {pub.strftime('%d/%m/%Y')}; en la app está la del {cargada.strftime('%d/%m/%Y')}.",
+                           'mensaje': f"{d['name']}: hay una publicación en el DOF del {pub.strftime('%d/%m/%Y')} que la Cámara de Diputados todavía no integra al texto vigente (la app tiene el texto con reforma del {cargada.strftime('%d/%m/%Y')}). Se cargará sola en cuanto la Cámara lo publique.",
                            'url': url})
 
     # 2) SAT: RMF y RGCE
@@ -100,7 +100,7 @@ def main():
             anio_app = int(m2.group(1)) if m2 else None
             if anio and anio_app and anio > anio_app:
                 avisos.append({'id': f'{code}-{anio}', 'code': code, 'nombre': d['name'], 'tipo': 'nueva',
-                               'mensaje': f"El SAT ya publicó la {code} para {anio}; en la app está la de {anio_app}.",
+                               'mensaje': f"El SAT ya publicó la {code} para {anio}; en la app está la de {anio_app}. La carga del año nuevo hay que pedírsela a Claude.",
                                'url': f'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce{anio}.html'})
                 continue
             comp = sorted(set(re.findall(rf'href="(documentos{anio}/{carpeta}/compiladas/[^"]+\.pdf)"', pagina)))
