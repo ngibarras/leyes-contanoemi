@@ -1,0 +1,51 @@
+{
+ "revisado": "2026-12-24 21:05",
+ "avisos": [
+  {
+   "id": "LIEPS-2025-12-22",
+   "code": "LIEPS",
+   "nombre": "Ley del Impuesto Especial sobre Producción y Servicios",
+   "tipo": "reforma",
+   "mensaje": "Ley del Impuesto Especial sobre Producción y Servicios: la Cámara de Diputados publica una reforma del DOF 22/12/2025; en la app está la del 07/11/2025.",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIEPS.pdf",
+   "detectado": "2026-12-24"
+  },
+  {
+   "id": "CCom-2026-02-18",
+   "code": "CCom",
+   "nombre": "Código de Comercio",
+   "tipo": "reforma",
+   "mensaje": "Código de Comercio: la Cámara de Diputados publica una reforma del DOF 18/02/2026; en la app está la del 14/11/2025.",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+   "detectado": "2026-12-24"
+  },
+  {
+   "id": "LGSM-2025-12-26",
+   "code": "LGSM",
+   "nombre": "Ley General de Sociedades Mercantiles",
+   "tipo": "reforma",
+   "mensaje": "Ley General de Sociedades Mercantiles: la Cámara de Diputados publica una reforma del DOF 26/12/2025; en la app está la del 20/10/2023.",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf",
+   "detectado": "2026-12-24"
+  },
+  {
+   "id": "LIGIE-2026-10-13",
+   "code": "LIGIE",
+   "nombre": "Ley de los Impuestos Generales de Importación y de Exportación",
+   "tipo": "reforma",
+   "mensaje": "Ley de los Impuestos Generales de Importación y de Exportación: la Cámara de Diputados publica una reforma del DOF 13/10/2026; en la app está la del 29/12/2025.",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf",
+   "detectado": "2026-12-24"
+  },
+  {
+   "id": "RGCE-2026-RM4",
+   "code": "RGCE",
+   "nombre": "Reglas Generales de Comercio Exterior 2026 (compiladas a la 2a. modificación)",
+   "tipo": "modificacion",
+   "mensaje": "El SAT publicó el compilado de la 4a. resolución de modificaciones a la RGCE 2026; en la app está la 2a.",
+   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/compiladas/Compilado4taRMRGCEpara2026.pdf",
+   "detectado": "2026-12-24"
+  }
+ ],
+ "errores": []
+}
