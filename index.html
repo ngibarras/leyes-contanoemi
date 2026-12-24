@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leyes fiscales y comerciales correlacionadas · Conta Noemí</title>
+<meta name="description" content="Consulta gratis las leyes fiscales, comerciales y laborales de México con sus artículos correlacionados, indicadores y catálogos del SAT. Por Conta Noemí.">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icono/icono-32.png"><link rel="icon" type="image/png" sizes="192x192" href="brand/icono/icono-192.png"><link rel="apple-touch-icon" href="brand/icono/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* Identidad Conta Noemí paleta v4: Azul Tinta #1A33A0, Periwinkle #8FA2EC, Azul Niebla, Verde Brote #8CB613, Lima #D0DF32, Rosa, Coral #FF6422, Crema; Montserrat y Pacifico
+   VOICE: sobrio, de consulta profesional; texto legal limpio, nada decorativo
+   IDEA: un código anotado, con concordancias al margen como las ediciones correlacionadas
+   PICTURE: matriz de quién cita a quién entre leyes; por artículo, el mapa de sus citas
+   COLOUR and TYPE: Crema base, Azul Tinta principal, Azul Niebla fondos suaves, Lima destacados, Periwinkle gráficos, Rosa etiquetas, Coral solo chispa
+   LAYOUT: banda denim con buscador; lector al centro y concordancias al margen; en el celular, apilado */
+:root{color-scheme:light dark;--bg:light-dark(#f5f0e6,#1a33a0);--paper:light-dark(#cfe0f5,#1a33a0);--ink:light-dark(#1a33a0,#f5f0e6);--mute:light-dark(#1a33a0,#cfe0f5);--line:#8fa2ec;--g:light-dark(#1a33a0,#cfe0f5);--g2:#1a33a0;--gold:light-dark(#1a33a0,#d0df32);--lime:#d0df32;--hl:#d0df32;--band:#1a33a0;--btn:light-dark(#1a33a0,#d0df32);--btnt:light-dark(#f5f0e6,#1a33a0);--mx1:#cfe0f5;--mx2:#8fa2ec;--mx3:light-dark(#1a33a0,#d0df32);--mx3t:light-dark(#f5f0e6,#1a33a0);--rosa:#f7b8d9;--coral:#ff6422;--peri:#8fa2ec;--brote:#8cb613}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;font-synthesis:none}
+h1,h2,h3,.ui,button,input,select{font-family:Montserrat,system-ui,sans-serif}
+a{color:var(--g)}
+button,input,select{font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#f5f0e6;border-bottom:4px solid var(--lime)}
+header .wrap{display:grid;gap:14px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{margin:0;flex:1;min-width:220px;font-size:clamp(22px,3vw,36px);line-height:1.08;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+header h1 a{color:#f5f0e6;text-decoration:none}
+header .brand{align-items:center}
+.logo{display:block;width:clamp(110px,14vw,150px);aspect-ratio:900/422;background:#d0df32;-webkit-mask:url(brand/logo-mask.png) center/contain no-repeat;mask:url(brand/logo-mask.png) center/contain no-repeat;flex:none}
+.firma{font-family:Pacifico,cursive;font-weight:400;font-size:22px;line-height:1.5;color:var(--g)}
+.iso{display:inline-block;width:28px;height:28px;background:var(--peri);-webkit-mask:url(brand/isotipo-mask.png) center/contain no-repeat;mask:url(brand/isotipo-mask.png) center/contain no-repeat;vertical-align:middle;margin-right:8px}
+header p{margin:0;color:#cfe0f5;font-size:15px;font-family:Montserrat,sans-serif}
+.sbox{display:flex;gap:8px;background:#f5f0e6;border-radius:12px;padding:6px}
+.sbox input{flex:1;border:0;padding:10px 12px;font:16px Montserrat,sans-serif;color:#1a33a0;background:transparent;outline:none}
+.sbox button{border:0;background:#d0df32;color:#1a33a0;font-weight:700;border-radius:8px;padding:0 18px;min-height:44px}
+#mode{display:flex;background:transparent;border:1px solid #8fa2ec;border-radius:99px;padding:4px;gap:4px}
+#mode a{color:#f5f0e6;font:700 14px Montserrat,sans-serif;text-decoration:none;padding:9px clamp(12px,2.4vw,20px);white-space:nowrap;border-radius:99px;min-height:40px;display:flex;align-items:center}
+#mode a.on{background:#d0df32;color:#1a33a0}
+@media (max-width:480px){#mode{max-width:100%;overflow-x:auto;scrollbar-width:none}#mode::-webkit-scrollbar{display:none}#mode a{font-size:12.5px;padding:8px 9px;min-height:38px}}
+.nifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:8px 0 22px}
+.nifs a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.nifs a b{display:block;font:800 13px Montserrat,sans-serif;color:var(--gold)}
+.nifs a span{display:block;font:600 15px/1.3 Montserrat,sans-serif;margin-top:2px}
+#inst{border:1px solid #8fa2ec;background:transparent;color:#f5f0e6;border-radius:99px;padding:8px 14px;min-height:40px;font:600 13px Montserrat,sans-serif}
+.hint{font-size:13px;color:#cfe0f5;font-family:Montserrat,sans-serif}
+.hint button{background:transparent;color:#f5f0e6;border:1px solid #8fa2ec;border-radius:99px;padding:4px 10px;margin:2px;font-size:13px;min-height:30px}
+</style>
+<header class="band"><div class="wrap">
+  <div class="brand"><a href="#" class="logo" aria-label="Conta Noemí, inicio"></a><h1><a href="#">Leyes fiscales y comerciales, correlacionadas</a></h1><p id="stat">Cargando índice…</p><nav id="mode" aria-label="Apartado"><a href="#" data-m="legal">Legal</a><a href="#indicadores" data-m="fin">Indicadores</a><a href="#catalogos" data-m="cat">Catálogos SAT</a></nav><button id="inst" hidden>Instalar como app de escritorio</button></div>
+  <form class="sbox" id="sf" role="search"><input id="q" type="search" autocomplete="off" placeholder="Ej. 27 LISR · regla 2.7.1.7 · deducción de automóviles" aria-label="Buscar"><button>Buscar</button></form>
+  <div class="hint">Prueba: <button data-q="29-A CFF">29-A CFF</button><button data-q="5 LIVA">5 LIVA</button><button data-q="regla 3.17.5">regla 3.17.5</button><button data-q="pedimento rectificación">pedimento rectificación</button><button data-q="sociedad por acciones simplificada">S.A.S.</button><button data-q="84 LFT">84 LFT</button></div>
+</div></header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+nav.laws{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;font-family:Montserrat,sans-serif;font-size:14px}
+nav.laws h3{font-size:12px;color:var(--mute);margin:16px 0 4px;font-weight:600}
+nav.laws a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+nav.laws a span{color:var(--mute);font-size:12px}
+nav.laws a.on{background:var(--btn);color:var(--btnt)}nav.laws a.on span{color:var(--btnt)}
+nav.laws a:hover:not(.on){background:var(--paper)}
+body.mcat #lawsel{display:none!important}
+#lawsel{display:none;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}nav.laws{display:none}#lawsel{display:block}}
+#view{min-height:60vh}
+.crumb{font:600 13px Montserrat,sans-serif;color:var(--mute);margin:0 0 6px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance;font-weight:800}
+.meta{font:14px Montserrat,sans-serif;color:var(--mute);margin:0 0 18px}
+#bk{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
+#bk[hidden]{display:none}
+#ai,#inst{display:none!important}
+.ask textarea{width:100%;box-sizing:border-box;font:16px Montserrat,sans-serif;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:84px}
+.askb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.askb button{font:700 15px Montserrat,sans-serif;border:0;border-radius:99px;padding:10px 22px;min-height:44px;background:#d0df32;color:#1a33a0;cursor:pointer}.askb button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.askb button:disabled{opacity:.6;cursor:wait}
+#askl{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.aq{align-self:flex-end;max-width:85%;background:var(--btn);color:var(--btnt);padding:10px 16px;border-radius:18px 18px 4px 18px;white-space:pre-wrap}
+.aa{background:var(--paper);border:1px solid var(--line);padding:6px 18px 12px;border-radius:18px 18px 18px 4px;line-height:1.6}.aa h4{margin:12px 0 4px}.aa ul{padding-left:20px;margin:6px 0}
+.aa a.cita{font-weight:700;white-space:nowrap;color:var(--g);text-decoration:underline}
+.afund{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}.afund>b{font-size:14px}
+#bkb{flex:none}#bkl{flex:0 1 auto;min-width:40px}
+#favs{margin-left:auto;flex:0 1 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;min-width:0}#favs::-webkit-scrollbar{display:none}#favs:empty{display:none}
+#favs a{flex:0 1 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;background:#d0df32;color:#1a33a0;font:700 13px Montserrat,sans-serif;text-decoration:none;padding:8px 14px;border-radius:99px;min-height:36px;display:flex;align-items:center;white-space:nowrap;border:2px solid #d0df32}
+#favs.m a{font-size:12px;padding:6px 10px;min-height:32px}#favs.s a{font-size:11px;padding:4px 9px;min-height:28px;border-width:1.5px}
+#favs a.on{background:transparent;color:var(--ink);border-color:#d0df32}
+@media (max-width:640px){#bk{flex-wrap:wrap}#favs{margin-left:0;flex-basis:100%;justify-content:flex-start}}
+#bkb{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:var(--btnt);font:700 14px Montserrat,sans-serif}
+#bkl{font:13px Montserrat,sans-serif;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--gold);width:0}
+</style>
+<main class="band"><div class="wrap">
+  <nav class="laws" id="nav" aria-label="Leyes"></nav>
+  <section id="view" aria-live="polite"><select id="lawsel" aria-label="Elegir ley"></select><div id="bk" hidden><button id="bkb" type="button">← Regresar</button><span id="bkl"></span><nav id="favs" aria-label="Catálogos favoritos"></nav></div><div id="out"><p class="ui">Cargando…</p></div></section>
+</div></main>
+
+<style>
+.home h2{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0 30px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.card b{display:block;font:700 15px/1.3 Montserrat,sans-serif;color:var(--g)}
+.card small{display:block;font:13px Montserrat,sans-serif;color:var(--mute);margin-top:6px}
+.mx td,.mx th{font:12px Montserrat,sans-serif;text-align:right;padding:0;width:36px;height:30px}
+.mx th{color:var(--mute);font-weight:600;padding:0 6px}.mx th.r{text-align:left;white-space:nowrap}
+.mx td div{height:28px;margin:1px;border-radius:4px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.mx thead th{height:auto;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding:6px 0}
+.legend{font:13px Montserrat,sans-serif;color:var(--mute)}
+</style>
+<style>
+.toc input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:4px 0 14px;background:var(--bg);color:var(--ink)}
+.toc .hd{font:700 13px/1.35 Montserrat,sans-serif;color:var(--gold);margin:18px 0 6px;text-wrap:balance}
+.toc a.it{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.toc a.it b{font:700 14px Montserrat,sans-serif;color:var(--g);white-space:nowrap}
+.toc a.it span{font-size:15px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.toc a.it:hover{background:var(--paper)}
+</style>
+<style>
+.art{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:1100px){.art{grid-template-columns:minmax(0,1fr)}}
+.txt p{margin:0 0 .8em;max-width:70ch;font-size:17px}
+.txt p.n{font:12px/1.4 Montserrat,sans-serif;color:var(--mute);text-align:right;margin-top:-.5em}
+.txt mark{background:var(--hl);color:#1a33a0;border-radius:2px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0;font:600 14px Montserrat,sans-serif}
+.pn a{padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.src{font:13px Montserrat,sans-serif;color:var(--mute)}
+aside.conc{border-left:3px solid var(--brote);padding-left:16px;font-family:Montserrat,sans-serif}
+@media(max-width:1100px){aside.conc{border-left:0;border-top:3px solid var(--brote);padding:14px 0 0}}
+aside h3{font-size:14px;margin:18px 0 8px;color:var(--g)}aside h3:first-child{margin-top:0}
+aside h3 small{color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:13px;padding:6px 10px;border-radius:99px;background:var(--rosa);border:1px solid var(--rosa);text-decoration:none;color:#1a33a0;white-space:nowrap}
+.more summary{cursor:pointer;font-size:13px;color:var(--g);padding:8px 0;min-height:36px}
+.chips a em{font-style:normal;color:#1a33a0;font-weight:700}
+.empty{font-size:13px;color:var(--mute)}
+.ai{margin-top:18px;padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.ai button{width:100%;min-height:44px;border:0;border-radius:10px;background:var(--btn);color:var(--btnt);font-weight:700}
+.ai button:disabled{opacity:.6}
+.rel{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+.rel b{color:var(--g)}.rel i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);margin-left:6px}
+.rel span{display:block;color:var(--mute);font-family:Montserrat,sans-serif;font-size:15px;margin-top:2px}
+.fig{position:relative;height:190px;margin:4px 0 6px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<style>
+.res a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res a b{font:700 14px Montserrat,sans-serif;color:var(--g)}
+.res a small{font:12px Montserrat,sans-serif;color:var(--mute);margin-left:6px}
+.res a span{display:block;font-size:15px;margin-top:3px}
+.res mark{background:var(--hl);color:#1a33a0}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filt button{font-size:13px;min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.filt button.on{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.txt a.cx{color:var(--g);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600;padding:2px 0}
+.txt a.cx:hover{background:var(--hl);color:#1a33a0}
+.txt .chips a.cx{font:600 13px Montserrat,sans-serif;text-decoration:none;padding:6px 10px;color:var(--ink)}
+#pop{position:fixed;inset:0;z-index:50;display:none;background:#1a33a0;padding:max(16px,4vh) 12px;overflow:auto}
+#pop.on{display:block}
+#pop .box{max-width:760px;margin:0 auto;background:var(--bg);border-radius:16px;border-top:6px solid var(--peri);border-left:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+#pop .ph{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+#pop .ph h3{flex:1;margin:0;font-size:18px;line-height:1.2}
+#pop .ph h3 small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+#pop .ph button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:18px}
+#pop .pb{padding:16px 20px 8px}
+#pop .pf{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 18px}
+#pop .pf a{font:700 14px Montserrat,sans-serif;padding:12px 16px;border-radius:10px;background:var(--btn);color:var(--btnt);text-decoration:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Montserrat,sans-serif}
+.tabs button.on{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin-bottom:18px;font-family:Montserrat,sans-serif}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.calc input,.calc select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.big{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:22px;align-items:baseline}
+.big div{display:grid}.big b{font:800 clamp(28px,5vw,44px)/1.05 Montserrat,sans-serif;color:var(--g);font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--mute)}
+table.t{border-collapse:collapse;width:100%;font:14px Montserrat,sans-serif;margin:8px 0 20px}
+table.t th{text-align:left;font-size:12px;color:var(--mute);border-bottom:2px solid var(--line);padding:8px 6px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 6px;font-variant-numeric:tabular-nums}
+table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
+.note{font:13px/1.5 Montserrat,sans-serif;color:var(--mute);max-width:80ch}
+.chart{position:relative;height:220px;margin:4px 0 18px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+#ffb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--btn);color:var(--btnt);display:grid;place-items:center}
+#ff{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:6px;align-items:center;background:var(--bg);border:2px solid var(--btn);border-radius:14px;padding:6px;width:min(560px,calc(100vw - 24px));font-family:Montserrat,sans-serif}
+#ff[hidden],#ffb[hidden]{display:none}
+#ff input{flex:1;min-height:40px;border:0;background:transparent;color:var(--ink);padding:0 8px;outline:none;font-size:16px}
+#ff span{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#ff button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+mark.ff{background:#d0df32;color:#1a33a0;border-radius:2px}mark.ff.cur{background:#ff6422;color:#1a33a0}
+.catbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:10px;margin:6px 0 10px}
+@media(max-width:700px){.catbar{grid-template-columns:minmax(0,1fr)}}
+.catbar input,.catbar select{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);font:16px Montserrat,sans-serif}
+.crs{display:grid;gap:8px;margin:10px 0}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.cr .k{font:20px Montserrat,sans-serif;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr .d{font-size:16px}.cr .d small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.cr .cp{min-height:40px;padding:6px 14px;border-radius:99px;border:0;background:var(--lime);color:#1a33a0;font:14px Montserrat,sans-serif}
+.cr .x{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.cr .x span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--paper)}
+.cr details{grid-column:1/-1}.cr summary{cursor:pointer;font-size:13px;color:var(--g)}
+.cr dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 12px;font-size:13px;margin:8px 0 0}.cr dt{color:var(--mute)}.cr dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:520px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .d{grid-column:1/-1;grid-row:2}}
+.cgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:6px 0 18px}
+.cgl button{text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px Montserrat,sans-serif;min-height:44px}
+.fav{vertical-align:middle;margin-left:10px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Montserrat,sans-serif;min-height:36px;cursor:pointer}.fav.on{background:var(--lime);color:#1a33a0;border-color:var(--lime)}
+.cgl button small{display:block;color:var(--mute);font-size:12px}
+.cgs button b{font-weight:400;color:var(--g);font-size:17px}.cgs button .ej{color:var(--ink);margin-top:4px}
+footer{font:13px Montserrat,sans-serif;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{max-width:1240px;margin:0 auto}
+</style>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="box"><div class="ph"><button id="pback" aria-label="Volver" hidden>←</button><h3 id="pt"></h3><button id="px" aria-label="Cerrar">✕</button></div><div class="pb txt" id="pbody"></div><div class="pf" id="pfoot"></div></div></div>
+<button id="ffb" type="button" aria-label="Buscar en esta página" title="Buscar en esta página (Ctrl+F)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<div id="ff" role="search" hidden><input id="ffi" type="search" placeholder="Buscar en esta página" aria-label="Buscar en esta página" autocomplete="off"><span id="ffc">0/0</span><button id="ffp" type="button" aria-label="Anterior">↑</button><button id="ffn" type="button" aria-label="Siguiente">↓</button><button id="ffx" type="button" aria-label="Cerrar">✕</button></div>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px;color:var(--ink);font-size:15px"><span class="iso" aria-hidden="true"></span><span class="firma">Conta Noemí</span> · Despacho contable · <a href="https://contanoemi.mx">contanoemi.mx</a> · <a href="mailto:hola@contanoemi.mx">hola@contanoemi.mx</a></p>
+Textos tomados de los PDF oficiales de la Cámara de Diputados (leyes y reglamentos) y del SAT (RMF y RGCE compiladas). Las citas entre artículos se detectaron de forma automática y pueden tener omisiones. Para fines legales, consulta siempre la publicación del DOF.
+</div></footer>
+
+<script>
+window.claude=window.claude||{use:async()=>null};
+{
+const $=s=>document.querySelector(s), out=$('#out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let IDX=[],REFS={},INC={},LAW={},BY={};
+const GROUPS=['Fiscal','Paquete fiscal','Comercial','Comercio exterior','Laboral y seguridad social','Reglamentos','Reglas SAT'];
+const DN={U:'artículo único','1':'artículo primero','2':'artículo segundo','3':'artículo tercero','4':'artículo cuarto','5':'artículo quinto'},TN={'1':'único / primero','2':'segundo','3':'tercero','4':'cuarto','5':'quinto','6':'sexto'};
+const cname=c=>c.replace(/^LIF(\d{4})$/,'LIF $1');
+const label=(c,k)=>{const d=BY[c];k=k.replace(/~\d+$/,'');if(d&&d.kind==='decreto')return `Decreto ${d.parent} 2027, `+(k[0]==='T'?'transitorio '+(TN[k.slice(1)]||k.slice(1)):(DN[k]||k));return d&&d.kind==='regla'?`${c} ${k}`:`Art. ${k} ${cname(c)}`};
+
+async function getJSON(u,onp){
+  const r=await fetch(u); if(!r.ok) throw new Error(u);
+  if(!onp||!r.body) return r.json();
+  const rd=r.body.getReader(),ch=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;onp(n)}
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+async function law(c){
+  if(LAW[c]) return LAW[c];
+  const d=await getJSON('data/'+c+'.json'); d.pos={};
+  d.items.forEach((it,i)=>{d.pos[it.k]=i;it.f=null});
+  return LAW[c]=d;
+}
+let allP=null;
+function loadAll(onp){
+  if(allP) return allP;
+  let got={};
+  allP=Promise.all(IDX.map(d=>LAW[d.code]?LAW[d.code]:getJSON('data/'+d.code+'.json',n=>{got[d.code]=n;onp&&onp(Object.values(got).reduce((a,b)=>a+b,0))}).then(x=>{x.pos={};x.items.forEach((it,i)=>x.pos[it.k]=i);LAW[d.code]=x})));
+  return allP;
+}
+const hashOf=(c,k)=>{const d=LAW[c];return d&&d.pos[k]!=null?`#${c}-i${d.pos[k]}`:`#${c}-k${encodeURIComponent(k).replace(/[^A-Za-z0-9-]/g,'')}`};
+const link=(id,extra='')=>{const [c,k]=id.split('|');return `<a href="#${c}-x${toKey(k)}">${extra}${esc(label(c,k))}</a>`};
+// keys in hash: letters/digits/hyphen only
+const toKey=k=>k.replace(/\./g,'p').replace(/ /g,'s').replace(/~/g,'t');
+const fromKey=h=>h.replace(/p/g,'.').replace(/s/g,' ').replace(/t/g,'~');
+
+const FINT={tc:'Tipo de cambio',inpc:'INPC',uma:'UMA',sm:'Salarios mínimos',umi:'UMI'};
+const isFin=h=>/^(calculadoras|financiero|indicadores|fin-|nif-)/.test(h||'')&&h!=='fin-cat';
+const isCat=h=>/^(catalogos|cat-|fin-cat$)/.test(h||'');
+let MODE='legal';
+const HINTS={legal:[['29-A CFF','29-A CFF'],['5 LIVA','5 LIVA'],['regla 3.17.5','regla 3.17.5'],['pedimento rectificación','pedimento rectificación'],['sociedad por acciones simplificada','S.A.S.'],['84 LFT','84 LFT']],
+ cat:[['honorarios contables','honorarios contables'],['G03','G03'],['transferencia','transferencia'],['resico','RESICO'],['bancos nacionales','bancos nacionales'],['sueldos','sueldos']],
+ fin:[['tipo de cambio','tipo de cambio'],['factor de actualización','factor de actualización'],['UMA','UMA'],['salario mínimo','salario mínimo'],['UMI','UMI']]};
+function setMode(m){if(MODE===m&&$('.hint').dataset.m===m)return;MODE=m;$('.hint').dataset.m=m;
+  $('#q').placeholder=m==='fin'?'Ej. tipo de cambio · INPC · UMA · salario mínimo':m==='cat'?'Clave o descripción: honorarios, 84111500, G03, transferencia…':'Ej. 27 LISR · regla 2.7.1.7 · deducción de automóviles';
+  $('.hint').innerHTML='Prueba: '+HINTS[m].map(([q,l])=>`<button data-q="${esc(q)}">${esc(l)}</button>`).join('');
+  document.querySelectorAll('.hint button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.q;search(b.dataset.q)})}
+function nav(){
+  const h=location.hash.slice(1),cat=isCat(h),fin=!cat&&(isFin(h)||(h==='buscar'&&MODE==='fin'));const md=cat?'cat':fin?'fin':'legal';setMode(md);
+  const pm=h==='preguntar'?'ask':md;document.querySelectorAll('#mode a').forEach(a=>a.classList.toggle('on',a.dataset.m===pm));
+  document.body.classList.toggle('mcat',cat);
+  $('#favs').innerHTML='';
+  if(cat){
+    const cur=CSEL;
+    if(!CIX){$('#nav').innerHTML='';$('#lawsel').innerHTML='<option value="catalogos">Catálogos SAT</option>';return}
+    const G=[...new Set(CIX.catalogos.map(c=>c.group))];
+    const FV=favs();$('#favs').className=FV.length>5?'s':FV.length>3?'m':'';$('#favs').innerHTML=FV.map(c=>`<a href="#cat-${esc(c.file.replace('.json',''))}" class="${c.id===cur?'on':''}" ${c.id===cur?'aria-current="page"':''} title="${esc(c.nombre||c.id)}">${FV.length>5?'':'★ '}${esc(c.nombre||c.id)}</a>`).join('');$('#nav').innerHTML=`<h3>Catálogos SAT</h3><a href="#catalogos" class="${cur?'':'on'}">Todos <span>${CIX.catalogos.length}</span></a>`+(FV.length?'<h3>★ Favoritos</h3>'+FV.map(c=>`<a href="#cat-${esc(c.file.replace('.json',''))}" class="${c.id===cur?'on':''}">${esc(c.nombre||c.id)} <span>${c.n.toLocaleString('es-MX')}</span></a>`).join(''):'')+G.map(g=>`<h3>${esc(g)}</h3>`+CIX.catalogos.filter(c=>c.group===g).map(c=>`<a href="#cat-${esc(c.file.replace('.json',''))}" class="${c.id===cur?'on':''}">${esc(c.nombre||c.id)} <span>${c.n.toLocaleString('es-MX')}</span></a>`).join('')).join('');
+    $('#lawsel').innerHTML='<option value="catalogos">Todos los catálogos</option>'+(FV.length?'<optgroup label="★ Favoritos">'+FV.map(c=>`<option value="cat-${esc(c.file.replace('.json',''))}">${esc(c.nombre||c.id)}</option>`).join('')+'</optgroup>':'')+G.map(g=>`<optgroup label="${esc(g)}">`+CIX.catalogos.filter(c=>c.group===g).map(c=>`<option value="cat-${esc(c.file.replace('.json',''))}" ${c.id===cur?'selected':''}>${esc(c.nombre||c.id)}</option>`).join('')+'</optgroup>').join('');
+    return;
+  }
+  if(fin){
+    const cur=(h.match(/^fin-(\w+)/)||[])[1]||'tc';
+    $('#nav').innerHTML='<h3>Indicadores</h3>'+Object.entries(FINT).map(([k,v])=>`<a href="#fin-${k}" class="${k===cur?'on':''}">${v}</a>`).join('');
+    $('#lawsel').innerHTML=Object.entries(FINT).map(([k,v])=>`<option value="fin-${k}" ${k===cur?'selected':''}>${v}</option>`).join('');
+    return;
+  }
+  const cur=(h.match(/^([A-Za-z][A-Za-z0-9]*)/)||[])[1];
+  $('#nav').innerHTML=GROUPS.map(g=>`<h3>${g}</h3>`+IDX.filter(d=>d.group===g).map(d=>`<a href="#${d.code}" class="${d.code===cur?'on':''}">${esc(d.code)} <span>${d.count}</span></a>`).join('')).join('');
+  $('#lawsel').innerHTML='<option value="">Elegir ley o reglamento…</option>'+GROUPS.map(g=>`<optgroup label="${g}">`+IDX.filter(d=>d.group===g).map(d=>`<option value="${d.code}" ${d.code===cur?'selected':''}>${esc(d.code)} · ${esc(d.name)}</option>`).join('')+'</optgroup>').join('');
+}
+
+function home(){
+  const codes=IDX.map(d=>d.code), M={};let mx=1;
+  for(const [a,bs] of Object.entries(REFS)){const ca=a.split('|')[0];for(const b of bs){const cb=b.split('|')[0];const key=ca+'>'+cb;M[key]=(M[key]||0)+1;if(ca!==cb)mx=Math.max(mx,M[key])}}
+  const total=Object.values(REFS).reduce((a,b)=>a+b.length,0);
+  const cell=(a,b)=>{const v=M[a+'>'+b]||0;if(!v)return '<td></td>';const t=Math.min(1,Math.sqrt(v/mx));const same=a===b;
+    return `<td title="${a} cita ${v} veces a ${b}"><div style="background:${same?'transparent':t<.34?'var(--mx1)':t<.67?'var(--mx2)':'var(--mx3)'};color:${same?'var(--ink)':t<.67?'#1a33a0':'var(--mx3t)'}${same?';border:1px solid var(--line)':''}">${v}</div></td>`};
+  out.innerHTML=`<div class="home"><p class="crumb">Inicio</p><h2>${IDX.reduce((a,d)=>a+d.count,0).toLocaleString('es-MX')} artículos y reglas, ${total.toLocaleString('es-MX')} citas entre ellos</h2>
+  <p class="meta">Abre una ley o busca arriba. En cada artículo verás a qué cita y quién lo cita.</p>
+  ${GROUPS.map(g=>`<h3 class="ui" style="font-size:15px;margin:22px 0 0">${g}</h3><div class="grid">`+IDX.filter(d=>d.group===g).map(d=>`<a class="card" href="#${d.code}"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Últ. reforma DOF '+esc(d.reform)):''}</small></a>`).join('')+'</div>').join('')}
+  <h3 class="ui" style="font-size:18px;margin:10px 0 4px">Quién cita a quién</h3>
+  <p class="legend">Fila = ordenamiento que cita; columna = el citado. Más oscuro, más citas. La diagonal son citas internas.</p>
+  <div class="scroll"><table class="mx"><thead><tr><th></th>${codes.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${codes.map(a=>`<tr><th class="r">${a}</th>${codes.map(b=>cell(a,b)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+
+async function showLaw(c,filter=''){
+  out.innerHTML='<p class="ui">Cargando '+esc(c)+'…</p>';
+  const d=await law(c);
+  const head=`<p class="crumb"><a href="#">Inicio</a> › ${esc(d.group)}</p><h2>${esc(d.name)}</h2><p class="meta">${d.count.toLocaleString('es-MX')} ${d.kind==='regla'?'reglas':d.kind==='decreto'?'artículos y transitorios':'artículos'}${d.reform?' · '+((d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Última reforma DOF '+esc(d.reform)):''} · <a href="${esc(d.url)}" rel="noopener">PDF oficial</a></p>`;
+  out.innerHTML=head+`<div class="toc"><input id="tf" type="search" placeholder="Filtrar por número o palabra en esta ${d.kind==='regla'?'resolución':'ley'}" value="${esc(filter)}" aria-label="Filtrar"><div id="tl"></div></div>`;
+  const draw=()=>{const f=fold($('#tf').value.trim());let last='',h='',n=0;
+    d.items.forEach((it,i)=>{if(f&&!fold(it.n+' '+(it.t||'')+' '+it.x).includes(f))return;n++;
+      if(it.h!==last){last=it.h;h+=`<div class="hd">${esc(it.h)}</div>`}
+      const snip=it.t||it.x.replace(/§[^\n]*/g,'').slice(0,160);
+      h+=`<a class="it" href="#${c}-i${i}"><b>${esc(d.kind==='regla'||d.kind==='decreto'?it.n:'Art. '+it.n)}</b><span>${esc(snip)}</span></a>`});
+    $('#tl').innerHTML=h||'<p class="empty">Sin coincidencias.</p>'};
+  $('#tf').addEventListener('input',draw);draw();
+}
+
+function rich(x,spans,hl){
+  // escape text, turn detected citations into links, keep notes (§) as small lines
+  const re=hl&&hl.length>2?new RegExp('('+hl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'):null;
+  const seg=t=>{t=esc(t);return re?t.replace(re,'<mark>$1</mark>'):t};
+  let h='',p=0;
+  for(const [a,n,id] of (spans||[])){if(a<p)continue;h+=seg(x.slice(p,a));const [c,k]=id.split('|');h+=`<a class="cx" href="#${c}-x${toKey(k)}" data-id="${esc(id)}" title="${esc(label(c,k))}">${esc(x.slice(a,a+n))}</a>`;p=a+n}
+  return h+seg(x.slice(p));
+}
+function paras(x,hl,spans){
+  return rich(x,spans,hl).split('\n').map(p=>{const note=p.startsWith('§');return `<p class="${note?'n':''}">${note?p.slice(1):p}</p>`}).join('');
+}
+
+function mini(id,outs,ins){
+  // mapa por artículo: a la izquierda los que cita, a la derecha los que lo citan; cada uno se puede abrir
+  const cut=(l,n)=>l.length>n?[...l.slice(0,n-1),'+'+(l.length-n+1)]:l;
+  const L=cut(outs,8),R=cut(ins,10),rows=Math.max(L.length,R.length,1);
+  const [c,k]=id.split('|');
+  return `<div class="fig" style="height:${Math.max(150,rows*28+40)}px"><svg id="mg" role="img" aria-label="Mapa de citas"></svg></div>`+
+    `<p class="empty" style="margin:2px 0 10px">Izquierda: artículos que este cita. Derecha: los que lo citan. Toca uno para abrirlo.</p>`+
+    `<script type="application/json" id="mgd">${JSON.stringify({L,R,me:label(c,k)}).replace(/</g,'\\u003c')}<\/script>`;
+}
+function drawMini(){
+  const s=$('#mg');if(!s)return;const {L,R,me}=JSON.parse($('#mgd').textContent);
+  const W=s.clientWidth,H=s.clientHeight,cx=W/2,cy=H/2;let h='';
+  const lab=x=>x.startsWith('+')?`y ${x.slice(1)} más`:(([c,k])=>label(c,k).replace(/^Art\. /,''))(x.split('|'));
+  const side=(arr,x,anchor,col)=>arr.forEach((it,i)=>{const y=arr.length===1?cy:26+i*(H-52)/(arr.length-1),more=it.startsWith('+');
+    h+=`<path d="M${cx},${cy} C${(cx+x)/2},${cy} ${(cx+x)/2},${y} ${x},${y}" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity="${more?.25:.6}"/>`+
+    `<text ${more?'':`data-id="${esc(it)}" style="cursor:pointer;text-decoration:underline"`} x="${x+(anchor==='end'?-6:6)}" y="${y+4}" text-anchor="${anchor}" font-family="Montserrat, sans-serif" font-size="${W<400?11:12}" fill="${more?'var(--mute)':'var(--ink)'}">${esc(lab(it))}</text>`});
+  const m=Math.min(110,W*.32);
+  side(L,m,'end','var(--peri)');side(R,W-m,'start','var(--brote)');
+  h+=`<circle cx="${cx}" cy="${cy}" r="8" fill="var(--g)" stroke="var(--bg)" stroke-width="3"/><text x="${cx}" y="${H-4}" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" fill="var(--mute)">${esc(me)}</text>`;
+  h+=`<text x="4" y="12" font-family="Montserrat, sans-serif" font-size="11" fill="var(--mute)">cita a</text><text x="${W-4}" y="12" text-anchor="end" font-family="Montserrat, sans-serif" font-size="11" fill="var(--mute)">citado por</text>`;
+  if(!L.length&&!R.length)h+=`<text x="${cx}" y="${cy-18}" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="var(--mute)">Sin citas detectadas</text>`;
+  s.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>drawMini());
+
+async function showItem(c,i,hl){
+  out.innerHTML='<p class="ui">Cargando…</p>';
+  const d=await law(c),it=d.items[i];if(!it){showLaw(c);return}
+  const id=c+'|'+it.k,outs=REFS[id]||[],ins=INC[id]||[];
+  const prev=d.items[i-1],next=d.items[i+1];
+  const chips=l=>l.length?`<div class="chips">${l.map(x=>link(x)).join('')}</div>`:'<p class="empty">Ninguna detectada.</p>';
+  const grp=l=>{const m={};l.forEach(x=>(m[x.split('|')[0]]??=[]).push(x));return Object.entries(m).map(([k,v])=>`<p class="empty" style="margin:8px 0 4px">${esc(BY[k]?.name||k)} · ${v.length}</p>`+(v.length>12?chips(v.slice(0,10))+`<details class="more"><summary>Ver los ${v.length-10} restantes</summary>${chips(v.slice(10))}</details>`:chips(v))).join('')||'<p class="empty">Ninguna detectada.</p>'};
+  out.innerHTML=`<p class="crumb"><a href="#">Inicio</a> › <a href="#${c}">${esc(c)}</a>${it.h?' › '+esc(it.h):''}</p>
+  <h2>${esc(d.kind==='regla'?'Regla '+it.n:d.kind==='decreto'?it.n:'Artículo '+it.n)} <span style="color:var(--mute);font-size:.6em">${esc(c)}</span></h2>
+  ${it.t?`<p class="meta" style="font-size:16px;color:var(--ink);font-weight:600">${esc(it.t)}</p>`:`<p class="meta">${esc(d.name)}</p>`}
+  <div class="art"><div><div class="txt">${paras(it.x,hl,it.l)}${it.r?`<p class="n" style="text-align:left">Referencias: ${rich(it.r,it.lr)}</p>`:''}</div>
+  <div class="pn">${prev?`<a href="#${c}-i${i-1}">← ${esc(prev.n)}</a>`:'<span></span>'}${next?`<a href="#${c}-i${i+1}">${esc(next.n)} →</a>`:''}</div>
+  ${(c==='LISR'||c==='LFD')?`<p class="src" style="color:var(--ink)">Este texto ya incluye la reforma publicada en el DOF el 13-11-2026, que entra en vigor el 1 de enero de 2027. Sus disposiciones transitorias están en <a href="#D${c}2027">el decreto</a>.</p>`:''}
+  <p class="src">Fuente: <a href="${esc(d.url)}" rel="noopener">${esc(d.name)}, PDF oficial</a>. ${(d.kind==='regla'||d.kind==='decreto'||/^LIF/.test(d.code))?esc(d.reform):'Última reforma DOF '+esc(d.reform)}</p></div>
+  <aside class="conc"><h3>Concordancias</h3>${mini(id,outs,ins)}
+  <h3>Cita a <small>${outs.length}</small></h3>${grp(outs)}
+  <h3>Citado por <small>${ins.length}</small></h3>${grp(ins)}
+  <div class="ai" id="ai"><h3 style="margin-top:0">Relacionados por tema</h3><p class="empty" id="aim">Claude busca en todas las leyes artículos que tratan lo mismo aunque no se citen.</p><button id="aib">Buscar relacionados con IA</button><div id="air"></div></div></aside></div>`;
+  ro.disconnect();ro.observe($('#mg'));drawMini();
+  const cached=AIC[id];if(cached)renderAI(cached);
+  $('#aib').addEventListener('click',()=>runAI(c,i));
+  window.scrollTo({top:0});
+}
+
+// ---------- search ----------
+function parseRef(q){
+  const t=q.trim();let m;
+  const codes=IDX.map(d=>d.code);
+  const cre=new RegExp('\\b('+codes.join('|')+')\\b','i');
+  let cm=t.match(cre);if(cm&&cm[1].length<3&&cm[1]!==cm[1].toUpperCase())cm=null;
+  const code=cm?codes.find(c=>c.toLowerCase()===cm[1].toLowerCase()):null;
+  if(m=t.match(/(?:regla\s*)?(\d{1,2}(?:\.\d{1,2}){1,4})\.?/i)){if(/regla/i.test(t)||t.split('.').length>2)return{code:code||'RMF',k:m[1],rule:true}}
+  if(code){const rest=t.replace(cm[0],'').replace(/art(?:[íi]culo|\.)?/i,'').trim();
+    if(m=rest.match(/^(\d{1,4})\s*(?:o\.|º|°)?\s*(?:-?\s*([A-Za-zÑñ]{1,2}))?(?:[-\s]*(bis|ter|qu[áa]ter|quintus))?$/i)){
+      let k=m[1];if(m[2]&&!/^(bis|ter)$/i.test(m[2]))k+='-'+m[2].toUpperCase();if(m[3])k+=' '+m[3].toUpperCase().replace('Á','A');return{code,k}}}
+  return null;
+}
+const FINKW=[['catx',/cat[aá]logo|clave|uso (del )?cfdi|forma de pago|m[eé]todo de pago|r[eé]gimen|relaci[oó]n|c[oó]digo agrupador|prodserv|unidad|n[oó]mina|carta porte|percepci[oó]n|deducci[oó]n|fracci[oó]n|incoterm|pedimento|c[oó]digo postal/i],['tc',/tipo de cambio|\bfix\b|d[oó]lar|\btc\b/i],['inpc',/inpc|inflaci[oó]n|factor de actualizaci[oó]n|actualizaci[oó]n/i],['uma',/\buma\b|unidad de medida/i],['sm',/salario|m[ií]nimo|conasami/i],['umi',/\bumi\b|unidad mixta|infonavit/i]];
+async function finSearch(q){
+  LASTQ=q;if(location.hash!=='#buscar')location.hash='buscar';else doFinSearch(q);
+}
+function doFinSearch(q){
+  const words=fold(q).split(/\s+/).filter(w=>w.length>1);
+  const nifs=[];
+  const inds=FINKW.filter(([k,r])=>r.test(q));
+  const T={catx:'Catálogos del SAT: CFDI, nómina, Carta Porte, comercio exterior y código agrupador',tc:'Tipo de cambio FIX y para solventar obligaciones',inpc:'INPC y factor de actualización',uma:'Unidad de Medida y Actualización',sm:'Salarios mínimos generales y profesionales',umi:'Unidad Mixta INFONAVIT'};
+  out.innerHTML=`<p class="crumb"><a href="#indicadores">Indicadores</a> › Búsqueda</p><h2>“${esc(q)}”</h2><p class="meta">${inds.length} resultados en Indicadores · <a href="#" id="tolegal">Buscar “${esc(q)}” en Legal</a></p>
+  ${inds.length?`<h3 class="ui" style="font-size:16px">Indicadores</h3><div class="nifs">${inds.map(([k])=>`<a href="${k==='catx'?'#catalogos':'#fin-'+k}"><b>${esc(FINT[k]||'Catálogos SAT')}</b><span>${esc(T[k])}</span></a>`).join('')}</div>`:''}
+  ${inds.length?'':'<p class="empty">Sin resultados en Indicadores. Prueba con otra palabra o búscalo en Legal.</p>'}`;
+  $('#tolegal').onclick=e=>{e.preventDefault();MODE='legal';setMode('legal');doSearch(q);nav()};
+}
+async function search(q){
+  if(MODE==='cat'){CQ=q;CLIM=60;if(isCat(location.hash.slice(1))){if($('#cq')){$('#cq').value=q;catRun()}else showCatPage('')}else location.hash='catalogos';return}
+  if(MODE==='fin'){await finSearch(q);return}
+  const ref=parseRef(q);
+  if(ref){const cands=ref.rule&&!/RMF|RGCE/i.test(q)?['RMF','RGCE']:[ref.code];
+    for(const c of cands){const d=await law(c);let i=d.pos[ref.k];if(i==null){const alt=Object.keys(d.pos).find(k=>k.replace(/[ -]/g,'')===ref.k.replace(/[ -]/g,''));if(alt)i=d.pos[alt]}
+      if(i!=null){location.hash=`${c}-i${i}`;return}}}
+  location.hash='buscar';LASTQ=q;doSearch(q);
+}
+let LASTQ='',FIL='';
+async function doSearch(q){
+  if(!q){home();return}
+  out.innerHTML=`<p class="crumb"><a href="#">Inicio</a> › Búsqueda</p><h2>“${esc(q)}”</h2><p class="meta" id="sm">Cargando todas las leyes para buscar…</p><div class="prog"><i id="pg"></i></div><div id="sr"></div>`;
+  const totalB=12e6;await loadAll(n=>{const p=$('#pg');if(p)p.style.width=Math.min(100,n/totalB*100)+'%'});
+  const words=fold(q).split(/\s+/).filter(w=>w.length>1);
+  const hits=[];
+  for(const d of IDX){const L=LAW[d.code];L.items.forEach((it,i)=>{const f=it.f||(it.f=fold((it.t||'')+' '+it.x));if(words.every(w=>f.includes(w))){let s=0;for(const w of words){let p=-1;while((p=f.indexOf(w,p+1))>-1&&s<200)s++}if(it.t&&words.some(w=>fold(it.t).includes(w)))s+=20;hits.push({c:d.code,i,s})}})}
+  hits.sort((a,b)=>b.s-a.s);
+  const counts={};hits.forEach(h=>counts[h.c]=(counts[h.c]||0)+1);
+  const draw=()=>{const list=hits.filter(h=>!FIL||h.c===FIL).slice(0,150);
+    $('#sm').textContent=`${hits.length.toLocaleString('es-MX')} resultados${hits.length>150?' (mostrando los 150 más relevantes)':''}`;
+    $('#pg').parentNode.style.display='none';
+    $('#sr').innerHTML=`<div class="filt"><button data-f="" class="${FIL?'':'on'}">Todas</button>${Object.entries(counts).map(([c,n])=>`<button data-f="${c}" class="${FIL===c?'on':''}">${c} ${n}</button>`).join('')}</div><div class="res">`+
+      list.map(h=>{const it=LAW[h.c].items[h.i];const x=it.x.replace(/§[^\n]*\n?/g,' ');const fx=fold(x);const p=Math.max(0,fx.indexOf(words[0])-80);
+        let sn=esc((p?'…':'')+x.slice(p,p+260)+'…');for(const w of words){sn=sn.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').split('').map(ch=>({a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uúü]',n:'[nñ]'}[ch]||ch)).join('')+')','gi'),'<mark>$1</mark>')}
+        return `<a href="#${h.c}-i${h.i}" data-hl="${esc(q)}"><b>${esc(label(h.c,it.k))}</b><small>${esc(it.t||it.h||'')}</small><span>${sn}</span></a>`}).join('')+'</div>'+(hits.length?'':'<p class="empty">Sin resultados. Prueba con menos palabras.</p>');
+    $('#sr').querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{FIL=b.dataset.f;draw()})};
+  FIL='';draw();
+}
+
+// ---------- AI related ----------
+const AIC={};let DF=null,NDOC=0;
+const STOP=new Set('para como esta este estos estas sobre entre cuando donde dicho dicha dichos dichas mismo misma deberan debera podran podra sera seran sean tambien conforme terminos articulo articulos fraccion fracciones parrafo parrafos presente inciso caso casos efectos siguiente siguientes anterior anteriores respecto mediante segun trate cual cuales cuyo cuya demas otros otras dentro hasta desde sin embargo traves aquellos aquellas quienes debe deben haya hayan hubiera ella ellos ley codigo reglamento regla reglas ultimo primer segundo tercer cuarto quinto reformado adicionado derogado'.split(' '));
+const toks=s=>fold(s).replace(/§[^\n]*/g,'').match(/[a-zñ]{4,}/g)?.filter(w=>!STOP.has(w))||[];
+function buildDF(){if(DF)return;DF=new Map();for(const d of IDX)for(const it of LAW[d.code].items){NDOC++;it.tk=it.tk||[...new Set(toks((it.t||'')+' '+it.x))];for(const w of it.tk)DF.set(w,(DF.get(w)||0)+1)}}
+function vec(it){const tf=new Map();for(const w of toks((it.t||'')+' '+it.x))tf.set(w,(tf.get(w)||0)+1);const v=new Map();let n=0;for(const [w,f] of tf){const df=DF.get(w)||1;if(df>NDOC*.2)continue;const x=(1+Math.log(f))*Math.log(NDOC/df);v.set(w,x);n+=x*x}n=Math.sqrt(n)||1;for(const [w,x] of v)v.set(w,x/n);return v}
+function similar(base,skip,k=40,query=null){
+  const bv=query?(()=>{const v=new Map();for(const w of toks(query))v.set(w,Math.log(NDOC/(DF.get(w)||1)));return v})():vec(base);
+  const res=[];for(const d of IDX)LAW[d.code].items.forEach((it,i)=>{const id=d.code+'|'+it.k;if(skip.has(id))return;let s=0;for(const w of it.tk)if(bv.has(w))s+=bv.get(w)*Math.log(NDOC/(DF.get(w)||1));if(s>0)res.push({id,c:d.code,i,s:s/Math.sqrt(it.tk.length+20)})});
+  return res.sort((a,b)=>b.s-a.s).slice(0,k);
+}
+const brief=(c,i,n=380)=>{const it=LAW[c].items[i];return `[${c}|${it.k}] ${label(c,it.k)}${it.t?' — '+it.t:''}: ${it.x.replace(/§[^\n]*\n?/g,' ').replace(/\s+/g,' ').slice(0,n)}`};
+async function runAI(c,i){
+  const b=$('#aib'),m=$('#aim');b.disabled=true;
+  try{
+    const sample=await claude.use('sample');
+    if(!sample){m.textContent='La búsqueda con IA no está disponible en esta vista.';b.remove();return}
+    m.textContent='Cargando todas las leyes para comparar…';await loadAll();buildDF();
+    const it=LAW[c].items[i],id=c+'|'+it.k;
+    const skip=new Set([id,...(REFS[id]||[]),...(INC[id]||[])]);
+    const cands=similar(it,skip,40);
+    m.textContent='Claude está revisando '+cands.length+' candidatos…';
+    const tools=[{name:'buscar',description:'Busca por palabras clave en todas las leyes, reglamentos, RMF y RGCE cargados. Devuelve hasta 10 artículos o reglas con su id y un extracto.',inputSchema:{type:'object',properties:{consulta:{type:'string'}},required:['consulta']},
+      execute:({consulta})=>similar(null,skip,10,String(consulta||'')).map(h=>brief(h.c,h.i,260)).join('\n')}];
+    const prompt=`Eres especialista en derecho fiscal, mercantil y aduanero mexicano. Encuentra los artículos o reglas que se relacionan materialmente con el ARTÍCULO BASE aunque no lo citen: la regla o artículo de reglamento que lo detalla, el que establece la sanción, el procedimiento, la definición que usa, el equivalente en otro impuesto, etc.
+
+ARTÍCULO BASE ${brief(c,i,6000)}
+
+Ya se muestran aparte sus citas explícitas; no las repitas. CANDIDATOS (preseleccionados por coincidencia de palabras; pueden no ser relevantes):
+${cands.map(h=>brief(h.c,h.i)).join('\n')}
+
+Puedes usar la herramienta buscar (máximo 3 veces) si crees que falta algo importante. Elige hasta 10, los más útiles primero. Usa SOLO ids que aparezcan en los candidatos o en resultados de buscar, con el formato exacto LEY|clave.
+Responde únicamente JSON: {"relacionados":[{"id":"LEY|clave","tipo":"reglamenta|sanciona|procedimiento|define|complementa|mismo tema|excepción","razon":"una oración en español"}]}`;
+    const r=await sample(prompt,{tools,modelTier:'default',onText:({text})=>{m.textContent=text.startsWith('{')?'Escribiendo la respuesta…':'Claude está analizando…'}});
+    const j=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0]);
+    const list=(j.relacionados||[]).filter(x=>{const [cc,kk]=String(x.id).split('|');return LAW[cc]&&LAW[cc].pos[kk]!=null}).slice(0,10);
+    AIC[id]=list;renderAI(list);
+  }catch(e){m.textContent=e&&e.code==='rate_limited'?'Demasiadas consultas seguidas; intenta en un minuto.':e&&e.code==='not_granted'?'No se dio permiso para usar la IA.':'No se pudo completar la búsqueda. Intenta de nuevo.';b.disabled=false}
+}
+function renderAI(list){
+  const m=$('#aim'),b=$('#aib');if(!m)return;if(b)b.remove();
+  m.textContent=list.length?'Sugerencias de Claude; verifica el texto antes de usarlas.':'Claude no encontró relaciones claras más allá de las citas.';
+  $('#air').innerHTML=list.map(x=>{const [cc,kk]=x.id.split('|');const it=LAW[cc].items[LAW[cc].pos[kk]];return `<a class="rel" href="#${cc}-i${LAW[cc].pos[kk]}"><b>${esc(label(cc,kk))}</b><i>${esc(x.tipo||'')}</i><span>${esc(x.razon||it.t||'')}</span></a>`}).join('');
+}
+
+// ---------- pregúntale ----------
+let ASK=[],ASKBUSY=false;
+try{ASK=JSON.parse(localStorage.getItem('askChat')||'[]')}catch(e){}
+const saveAsk=()=>{try{localStorage.setItem('askChat',JSON.stringify(ASK.slice(-40)))}catch(e){}};
+const plainAns=t=>String(t).replace(/\[([A-Za-z][A-Za-z0-9]*)\|([^\]\s]+)\]/g,(m,c,k)=>idOk(c+'|'+k)?label(c,k):c+' '+k).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^#{1,4}\s+/gm,'').replace(/^\s*[-*]\s+/gm,'• ');
+let JSPDF=null;
+function loadJsPDF(){return JSPDF||(JSPDF=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='vendor/jspdf.umd.min.js';sc.onload=()=>ok(window.jspdf.jsPDF);sc.onerror=()=>{JSPDF=null;ko(new Error('jspdf'))};document.head.appendChild(sc)}))}
+async function exportAsk(){
+  const m=$('#askm'),b=$('#aske');if(b)b.disabled=true;if(m)m.textContent='Preparando el PDF…';
+  try{
+    if(!LAW||!IDX.every(d=>LAW[d.code]))await loadAll();
+    const PDF=await loadJsPDF();const doc=new PDF({unit:'pt',format:'letter'});
+    const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=56,TW=W-2*M;let y=M;
+    const blue=[26,51,160],ink=[30,36,70],mute=[90,98,140];
+    const need=h=>{if(y+h>H-M){doc.addPage();y=M}};
+    const para=(txt,{size=11,style='normal',color=ink,indent=0,gap=4}={})=>{doc.setFont('helvetica',style);doc.setFontSize(size);doc.setTextColor(...color);
+      for(const raw of String(txt).split('\n')){const line=raw.trimEnd();if(!line.trim()){y+=size*0.6;continue}
+        const bul=/^• /.test(line),ind=indent+(bul?14:0);const parts=doc.splitTextToSize(bul?line.slice(2):line,TW-ind);
+        parts.forEach((p,n)=>{need(size*1.4);if(bul&&n===0)doc.text('•',M+indent+2,y);doc.text(p,M+ind,y);y+=size*1.4})}
+      y+=gap};
+    const fecha=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+    doc.setFillColor(...blue);doc.rect(0,0,W,6,'F');
+    para('Pregúntale a Claude · Consulta con fundamentos',{size:18,style:'bold',color:blue,gap:2});
+    para('Conta Noemí · '+fecha,{size:10,color:mute,gap:14});
+    let n=0;
+    for(const x of ASK){
+      if(x.r==='u'){n++;need(40);doc.setDrawColor(...blue);doc.setLineWidth(0.8);doc.line(M,y-4,W-M,y-4);y+=10;para('Pregunta '+n,{size:9,style:'bold',color:mute,gap:0});para(x.t,{size:12,style:'bold',color:blue,gap:8})}
+      else{para(plainAns(x.t),{size:11,gap:6});
+        if(x.c&&x.c.length){para('Fundamentos citados',{size:10,style:'bold',color:blue,gap:2});
+          for(const id of x.c){const [c,k]=id.split('|');const it=LAW[c]&&LAW[c].items[LAW[c].pos[k]];const d=BY[c];para('• '+label(c,k)+(d?' · '+d.name:'')+(it&&it.t?' — '+it.t:''),{size:9.5,color:mute,gap:0})}y+=10}}
+    }
+    need(60);y+=6;para('Respuestas generadas por IA a partir del texto de las leyes cargadas en la app (Cámara de Diputados y SAT); pueden contener errores. Verifica siempre el artículo citado y su vigencia antes de aplicarlo. No sustituye la asesoría profesional.',{size:8.5,color:mute});
+    const pages=doc.getNumberOfPages();for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...mute);doc.text('Página '+p+' de '+pages,W-M,H-28,{align:'right'});doc.text('Conta Noemí',M,H-28)}
+    const blob=doc.output('blob'),fn='Consulta con fundamentos '+new Date().toISOString().slice(0,10)+'.pdf';
+    const dl=await claude.use('downloads');
+    if(dl){await dl.save({filename:fn,data:blob});if(m)m.textContent='PDF listo.'}
+    else{doc.save(fn);if(m)m.textContent='PDF listo.'}
+  }catch(e){if(m)m.textContent=e&&(e.code==='cancelled'||e.code==='declined'||e.name==='AbortError')?'Descarga cancelada.':'No se pudo crear el PDF. Intenta de nuevo.'}
+  finally{if(b)b.disabled=false}
+}
+const idOk=id=>{const [c,k]=String(id).split('|');return LAW[c]&&LAW[c].pos[k]!=null};
+function fmtAns(t){
+  let h=esc(t);
+  h=h.replace(/\[([A-Za-z][A-Za-z0-9]*)\|([^\]\s]+)\]/g,(m,c,k)=>{const id=c+'|'+k;if(!idOk(id))return m;const i=LAW[c].pos[k];return `<a class="cita" href="#${c}-i${i}">${esc(label(c,k))}</a>`});
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  const lines=h.split('\n');let o='',ul=false;
+  for(const l of lines){const t=l.trim();
+    if(/^[-•*]\s+/.test(t)){if(!ul){o+='<ul>';ul=true}o+='<li>'+t.replace(/^[-•*]\s+/,'')+'</li>';continue}
+    if(ul){o+='</ul>';ul=false}
+    if(/^#{1,4}\s+/.test(t)){o+='<h4>'+t.replace(/^#+\s+/,'')+'</h4>';continue}
+    if(t)o+='<p>'+t+'</p>'}
+  if(ul)o+='</ul>';return o}
+function citasDe(t){const set=[];for(const m of t.matchAll(/\[([A-Za-z][A-Za-z0-9]*)\|([^\]\s]+)\]/g)){const id=m[1]+'|'+m[2];if(idOk(id)&&!set.includes(id))set.push(id)}return set}
+function renderAsk(){
+  const box=$('#askl');if(!box)return;
+  box.innerHTML=ASK.map((m,n)=>m.r==='u'?`<div class="aq">${esc(m.t)}</div>`:`<div class="aa">${m.err?`<p class="empty">${esc(m.t)}</p>`:fmtAns(m.t)}${m.c&&m.c.filter(idOk).length?`<div class="afund"><b>Fundamentos citados</b>${m.c.filter(idOk).map(id=>{const [c,k]=id.split('|');const it=LAW[c].items[LAW[c].pos[k]];return `<a class="rel" href="#${c}-i${LAW[c].pos[k]}"><b>${esc(label(c,k))}</b><span>${esc(it.t||it.x.slice(0,110))}</span></a>`}).join('')}</div>`:''}</div>`).join('');
+}
+async function showAsk(){
+  document.title='Pregúntale · Leyes';
+  out.innerHTML=`<div class="ask"><p class="crumb"><a href="#">Inicio</a> › Pregúntale</p><h2>Pregúntale a Claude</h2>
+  <p class="meta">Haz tu pregunta fiscal, mercantil, aduanera o laboral. Claude responde solo con base en las leyes, reglamentos, RMF y RGCE cargados en esta app y cita cada fundamento; toca una cita para abrir el artículo.</p>
+  <div id="askl" aria-live="polite"></div><p class="meta" id="askm"></p>
+  <form id="askf"><textarea id="askq" rows="3" placeholder="Ej. ¿Puedo deducir la gasolina si la pagué en efectivo?"></textarea><div class="askb"><button type="submit" id="asks">Preguntar</button>${ASK.some(x=>x.r==='a'&&!x.err)?'<button type="button" id="aske" class="sec">Exportar PDF</button>':''}${ASK.length?'<button type="button" id="askc" class="sec">Nueva conversación</button>':''}</div></form>
+  <p class="note">Respuestas generadas por IA a partir del texto de las leyes cargadas en la app; pueden contener errores. Verifica siempre el artículo citado y su vigencia antes de aplicarlo. No sustituye la asesoría profesional.</p></div>`;
+  renderAsk();
+  if(ASK.some(x=>x.c&&x.c.some(id=>!idOk(id)))){$('#askm').textContent='Cargando las leyes…';loadAll().then(()=>{if(location.hash==='#preguntar'){renderAsk();if(!ASKBUSY)$('#askm').textContent=''}}).catch(()=>{})}
+  $('#askf').onsubmit=e=>{e.preventDefault();const q=$('#askq').value.trim();if(q&&!ASKBUSY)askRun(q)};
+  $('#askq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#askf').requestSubmit()}};
+  const c=$('#askc');if(c)c.onclick=()=>{ASK=[];saveAsk();showAsk()};const ex=$('#aske');if(ex)ex.onclick=exportAsk;
+}
+async function askRun(q){
+  const m=$('#askm'),btn=$('#asks');ASKBUSY=true;btn.disabled=true;
+  ASK.push({r:'u',t:q});saveAsk();renderAsk();$('#askq').value='';
+  try{
+    const sample=await claude.use('sample');
+    if(!sample){ASK.push({r:'a',err:true,t:'Pregúntale solo funciona dentro de Claude (en la app de Claude o en claude.ai).'});return}
+    m.textContent='Cargando las leyes…';await loadAll();buildDF();
+    const hist=ASK.slice(0,-1).slice(-6).map(x=>(x.r==='u'?'USUARIA: ':'TÚ: ')+x.t.slice(0,1500)).join('\n\n');
+    const ctxq=ASK.filter(x=>x.r==='u').slice(-3).map(x=>x.t).join(' ');
+    const cands=similar(null,new Set(),30,ctxq);
+    const tools=[
+      {name:'buscar',description:'Busca por palabras clave en todas las leyes, reglamentos, RMF, RGCE, LFT, LSS e INFONAVIT cargados. Devuelve hasta 10 artículos o reglas con su id y un extracto.',inputSchema:{type:'object',properties:{consulta:{type:'string'}},required:['consulta']},
+        execute:({consulta})=>similar(null,new Set(),10,String(consulta||'')).map(h=>brief(h.c,h.i,300)).join('\n')||'Sin resultados.'},
+      {name:'leer',description:'Devuelve el texto completo de un artículo o regla por su id con formato LEY|clave (por ejemplo LISR|27 o RMF|2.7.1.7), junto con los ids que cita.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
+        execute:({id})=>{id=String(id||'');if(!idOk(id))return 'No existe ese id. Usa buscar para encontrar el id correcto.';const [c,k]=id.split('|');const i=LAW[c].pos[k];return brief(c,i,9000)+'\nCita a: '+((REFS[id]||[]).slice(0,25).join(', ')||'ninguno')}}];
+    const leyes=IDX.map(d=>`${d.code}: ${d.name}${d.reform?' (últ. reforma DOF '+d.reform+')':''}`).join('\n');
+    const prompt=`Eres especialista en derecho fiscal, mercantil, aduanero, laboral y de seguridad social de México y apoyas a una contadora pública. Responde su pregunta SOLO con base en los textos de esta app. Hoy es ${new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}.
+
+REGLAS
+1. Todo lo que afirmes debe tener fundamento: cita el artículo o regla exacto con el formato [LEY|clave] (por ejemplo [LISR|27] o [RMF|2.7.1.7]), justo después de la afirmación que sostiene. Usa solo ids que aparezcan en los candidatos o en resultados de las herramientas.
+2. Antes de responder, lee con la herramienta leer el texto completo de cada artículo que vayas a citar, y busca con buscar el reglamento, la regla de la RMF/RGCE o la sanción relacionados cuando apliquen. Puedes usar las herramientas hasta 8 veces.
+3. Si los textos no alcanzan para responder o la respuesta depende de datos que no tienes, dilo claramente y explica qué falta; no inventes artículos, montos, criterios ni jurisprudencia.
+4. Formato: primero la respuesta directa en 1 o 2 oraciones; luego la explicación con viñetas, cada una con su fundamento; al final, si aplica, una línea "Ojo:" con requisitos, excepciones o riesgos. Español de México, claro y breve.
+
+LEYES CARGADAS
+${leyes}
+
+${hist?'CONVERSACIÓN PREVIA\n'+hist+'\n\n':''}PREGUNTA
+${q}
+
+CANDIDATOS (preseleccionados por palabras; pueden no ser relevantes)
+${cands.map(h=>brief(h.c,h.i,320)).join('\n')}`;
+    m.textContent='Claude está buscando el fundamento…';
+    const r=await sample(prompt,{tools,modelTier:'default',onText:({text})=>{m.textContent='Claude está escribiendo…'}});
+    const t=(r.text||'').trim();
+    ASK.push({r:'a',t:t||'No obtuve respuesta. Intenta de nuevo.',c:citasDe(t),err:!t});
+  }catch(e){ASK.push({r:'a',err:true,t:e&&e.code==='rate_limited'?'Demasiadas consultas seguidas; intenta en un minuto.':e&&e.code==='not_granted'?'No se dio permiso para usar la IA.':'No se pudo completar la respuesta. Intenta de nuevo.'})}
+  finally{saveAsk();ASKBUSY=false;if($('#asks'))$('#asks').disabled=false;if($('#askm'))$('#askm').textContent='';if(location.hash==='#preguntar'){showAsk();const l=$('#askl');if(l&&l.lastElementChild)l.lastElementChild.scrollIntoView({block:'start',behavior:'smooth'})}}
+}
+
+// ---------- indicadores ----------
+let IND=null,ITAB='tc';
+const fm=(v,d=2)=>v==null?'—':v.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ym=k=>{const [y,m]=k.split('-');return MES[m-1]+' '+y};
+const dlab=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MES[m-1]} ${y}`};
+const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+function line(svg,pts,fmt){
+  const W=svg.clientWidth,H=svg.clientHeight,p={l:46,r:12,t:12,b:24};if(!pts.length)return;
+  const ys=pts.map(x=>x[1]),mn=Math.min(...ys),mx=Math.max(...ys),sx=i=>p.l+i*(W-p.l-p.r)/(pts.length-1||1),sy=v=>p.t+(1-(v-mn)/((mx-mn)||1))*(H-p.t-p.b);
+  let h='';for(const f of [0,.5,1]){const v=mn+f*(mx-mn);h+=`<line x1="${p.l}" x2="${W-p.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${p.l-6}" y="${sy(v)+4}" text-anchor="end" font-size="11" font-family="Montserrat, sans-serif" fill="var(--mute)">${esc(fmt(v))}</text>`}
+  const step=Math.ceil(pts.length/(W<520?3:6));pts.forEach((q,i)=>{if(i%step===0)h+=`<text x="${sx(i)}" y="${H-6}" text-anchor="middle" font-size="11" font-family="Montserrat, sans-serif" fill="var(--mute)">${esc(q[2])}</text>`});
+  h+=`<path d="${pts.map((q,i)=>(i?'L':'M')+sx(i).toFixed(1)+','+sy(q[1]).toFixed(1)).join('')}" fill="none" stroke="var(--g)" stroke-width="2.5"/>`;
+  const L=pts[pts.length-1];h+=`<circle cx="${sx(pts.length-1)}" cy="${sy(L[1])}" r="4" fill="var(--gold)"/>`;
+  svg.innerHTML=h;
+}
+const ro2=new ResizeObserver(()=>{const s=$('#ich');if(s&&s._pts)line(s,s._pts,s._fmt)});
+async function showInd(tab){
+  if(tab)ITAB=tab;
+  if(!IND){out.innerHTML='<p class="ui">Cargando indicadores…</p>';IND=await getJSON('data/indicadores.json')}
+  if(!FINT[ITAB])ITAB='tc';
+  out.innerHTML=`<p class="crumb"><a href="#indicadores">Indicadores</a> › ${FINT[ITAB]}</p><h2>Indicadores</h2><p class="meta">Indicadores actualizados ${esc(IND.actualizado||'')} · Banxico, INEGI, CONASAMI e INFONAVIT</p>
+  <div class="tabs" role="tablist">${Object.entries(FINT).map(([k,v])=>`<button data-t="${k}" class="${k===ITAB?'on':''}" role="tab" aria-selected="${k===ITAB}">${v}</button>`).join('')}</div><div id="ib"></div>`;
+  out.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash='fin-'+b.dataset.t});
+  await ({tc:indTC,mon:indTC,inpc:indINPC,uma:indUMA,sm:indSM,umi:indUMI})[ITAB]();
+}
+let MON=null,TCUR='USD';
+const MONN={USD:['Dólar estadounidense'],EUR:['Euro'],GBP:['Libra esterlina'],JPY:['Yen japonés'],CNY:['Yuan chino'],CAD:['Dólar canadiense']};
+async function indTC(){
+  if(!MON){$('#ib').innerHTML='<p class="ui">Cargando tipos de cambio…</p>';MON=await getJSON('data/monedas.json')}
+  const C=['USD',...MON.cols],FX=IND.fix,FM=new Map(FX);
+  const R=new Map(MON.rows.map(r=>[r[0],Object.fromEntries(MON.cols.map((c,i)=>[c,r[i+1]]))]));
+  for(const [d,v] of FX)if(v[0]!=null&&d>='2024-01-01'){if(!R.has(d))R.set(d,{});R.get(d).USD=v[0]}
+  const rows=[...R.entries()].sort((a,b)=>a[0]<b[0]?-1:1),last=rows[rows.length-1][0];
+  const at=(d,c)=>{for(let i=rows.length-1;i>=0;i--){if(rows[i][0]<=d&&rows[i][1][c]!=null)return [rows[i][0],rows[i][1][c]]}return null};
+  const sol=d=>{const p=FX.filter(x=>x[0]<=d&&x[1][2]!=null).pop();return p?[p[0],p[1][2]]:null};
+  $('#ib').innerHTML=`<div class="calc"><label>Moneda<select id="tcc">${C.map(c=>`<option value="${c}" ${c===TCUR?'selected':''}>${esc(MONN[c][0])} (${c})</option>`).join('')}</select></label><label>Fecha<input type="date" id="td" value="${last}" min="${rows[0][0]}" max="${last}"></label><label>Monto (opcional)<input id="tm2" inputmode="decimal" placeholder="0.00"></label><div class="big" id="tr"></div></div>
+  <h3 class="ui" style="font-size:16px" id="cht"></h3><div class="chart"><svg id="ich" role="img" aria-label="Gráfica del tipo de cambio"></svg></div>
+  <h3 class="ui" style="font-size:16px">Pesos por unidad de cada moneda</h3><div class="scroll"><table class="t"><thead><tr><th>Fecha</th>${C.map(c=>`<th class="r" title="${esc(MONN[c][0])}">${c}</th>`).join('')}</tr></thead><tbody id="tm"></tbody></table></div>
+  <p class="note">Dólar (USD): FIX que determina Banxico cada día hábil y publica en el DOF el día hábil siguiente; para efectos fiscales (art. 20 del CFF) se usa el publicado en el DOF el día anterior a la causación, que es el tipo “para solventar obligaciones”. Euro, libra, yen y yuan: cotización diaria de Banxico de las divisas de la canasta del DEG; dólar canadiense: cotización diaria de Banxico. Estas otras monedas Banxico las publica con fines informativos, sin carácter oficial; para efectos fiscales su equivalencia se calcula multiplicando el tipo de cambio del dólar por la equivalencia de esa moneda en dólares que Banxico publica cada mes en el DOF. Fuente: <a href="${esc(IND.fuentes.fix)}">Banxico</a>.</p>`;
+  const show=()=>{const d=$('#td').value||last,c=TCUR,nm=MONN[c][0].toLowerCase(),m=parseFloat(($('#tm2').value||'').replace(/[^\d.]/g,''));
+    let h='';
+    if(c==='USD'){const s1=sol(d),fx=at(d,'USD');
+      const src=s1&&(()=>{let det=null,pub=null;for(let i=FX.length-1;i>=0;i--){const [x,v]=FX[i];if(x>=s1[0])continue;if(!pub&&v[1]===s1[1])pub=x;if(!det&&v[0]===s1[1])det=x;if(det&&pub)break}return {det,pub}})();
+      h=s1?`<div><b>$${fm(s1[1],4)}</b><span>Para solventar obligaciones el ${esc(dlab(s1[0]))} (art. 20 CFF)${src.det?` · FIX determinado el ${esc(dlab(src.det))}`:''}${src.pub?` y publicado en el DOF el ${esc(dlab(src.pub))}`:''}</span></div>${fx?`<div><b style="font-size:24px">$${fm(fx[1],4)}</b><span>FIX determinado el ${esc(dlab(fx[0]))}</span></div>`:''}${m?`<div><b style="font-size:24px">$${fm(m*s1[1])}</b><span>US$${fm(m)} al tipo para solventar obligaciones</span></div>`:''}`:'<span>Sin datos para esa fecha.</span>'}
+    else{const v=at(d,c);h=v?`<div><b>$${fm(v[1],4)}</b><span>Pesos por 1 ${esc(nm)} · ${esc(dlab(v[0]))}${v[0]!==d?' (último dato disponible)':''}</span></div>${m?`<div><b style="font-size:24px">$${fm(m*v[1])}</b><span>${fm(m)} ${c} en pesos</span></div>`:''}`:'<span>Sin datos para esa fecha.</span>'}
+    h+=C.filter(x=>x!==c).map(x=>{const w=at(d,x);return w?`<div><b style="font-size:20px">$${fm(w[1],4)}</b><span>${esc(MONN[x][0])} (${x}) · ${esc(dlab(w[0]))}</span></div>`:''}).join('');
+    $('#tr').innerHTML=h;
+    $('#cht').textContent=(c==='USD'?'FIX':MONN[c][0])+' de los últimos 12 meses';
+    const cut=new Date(last);cut.setFullYear(cut.getFullYear()-1);const k=cut.toISOString().slice(0,10);
+    const sv=$('#ich');sv._pts=rows.filter(r=>r[0]>=k&&r[1][c]!=null).map(r=>[r[0],r[1][c],ym(r[0].slice(0,7))]);sv._fmt=v=>v.toFixed(c==='JPY'?4:2);ro2.disconnect();ro2.observe(sv);line(sv,sv._pts,sv._fmt)};
+  $('#tcc').onchange=()=>{TCUR=$('#tcc').value;show()};['td','tm2'].forEach(i=>$('#'+i).addEventListener('input',show));show();
+  $('#tm').innerHTML=rows.slice(-30).reverse().map(([d,v])=>`<tr><td>${esc(dlab(d))}</td>${C.map(c=>`<td class="r">${v[c]==null?'—':fm(v[c],4)}</td>`).join('')}</tr>`).join('');
+}
+function indINPC(){
+  const I=IND.inpc,mp=new Map(I),opts=sel=>I.slice().reverse().map(([k])=>`<option value="${k}" ${k===sel?'selected':''}>${esc(ym(k))}</option>`).join('');
+  const lastK=I[I.length-1][0],y0=(+lastK.slice(0,4)-1)+lastK.slice(4);
+  $('#ib').innerHTML=`<div class="calc"><label>Mes más reciente<select id="ia">${opts(lastK)}</select></label><label>Mes más antiguo<select id="ib2">${opts(mp.has(y0)?y0:I[0][0])}</select></label><label>Monto a actualizar (opcional)<input id="im" inputmode="decimal" placeholder="0.00"></label><div class="big" id="ir"></div></div>
+  <h3 class="ui" style="font-size:16px">INPC de los últimos 3 años</h3><div class="chart"><svg id="ich" role="img" aria-label="Gráfica del INPC"></svg></div>
+  <div class="scroll"><table class="t"><thead><tr><th>Mes</th><th class="r">INPC</th><th class="r">Variación mensual*</th><th class="r">Variación anual*</th></tr></thead><tbody>${I.slice(-36).reverse().map(([k,v])=>{const p=I[I.findIndex(x=>x[0]===k)-1],a=mp.get((+k.slice(0,4)-1)+k.slice(4));return `<tr><td>${esc(ym(k))}</td><td class="r">${fm(v,3)}</td><td class="r">${p?fm((v/p[1]-1)*100,2)+'%':'—'}</td><td class="r">${a?fm((v/a-1)*100,2)+'%':'—'}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="note">Base segunda quincena de julio de 2018 = 100. El factor se calcula como lo indica el art. 17-A del CFF: INPC del mes anterior al más reciente del periodo entre el INPC del mes anterior al más antiguo; aquí eliges directamente esos dos meses. Se trunca a diezmilésimos, y si el resultado es menor a 1 se usa 1. *Variaciones calculadas por esta app. Fuente: INEGI vía <a href="${esc(IND.fuentes.inpc)}">Banxico SIE</a>.</p>`;
+  const calc=()=>{const a=mp.get($('#ia').value),b=mp.get($('#ib2').value);let f=Math.trunc(a/b*10000)/10000;const raw=f;if(f<1)f=1;const m=parseFloat(($('#im').value||'').replace(/[^\d.]/g,''));
+    $('#ir').innerHTML=`<div><b>${fm(f,4)}</b><span>Factor de actualización${raw<1?' (resultado menor a 1, se aplica 1)':''}</span></div><div><span>${fm(a,3)} ÷ ${fm(b,3)}</span></div>${m?`<div><b style="font-size:24px">$${fm(m*f)}</b><span>Monto actualizado de $${fm(m)}</span></div>`:''}`};
+  ['ia','ib2','im'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+  const s=$('#ich');s._pts=I.slice(-36).map(([k,v])=>[k,v,ym(k)]);s._fmt=v=>v.toFixed(1);ro2.disconnect();ro2.observe(s);line(s,s._pts,s._fmt);
+}
+function indUMA(){
+  const U=IND.uma,cur=U.filter(u=>u[4]<=todayISO()).pop()||U[U.length-1];
+  $('#ib').innerHTML=`<div class="calc"><label>Número de UMAs<input id="un" inputmode="decimal" value="1"></label><label>Año<select id="uy">${U.slice().reverse().map(u=>`<option value="${u[0]}" ${u===cur?'selected':''}>${u[0]} (desde ${esc(dlab(u[4]))})</option>`).join('')}</select></label><div class="big" id="ur"></div></div>
+  <div class="scroll"><table class="t"><thead><tr><th>Año</th><th class="r">Diario</th><th class="r">Mensual</th><th class="r">Anual</th><th>Vigente desde</th></tr></thead><tbody>${U.slice().reverse().map(u=>`<tr><td>${u[0]}</td><td class="r">$${fm(u[1])}</td><td class="r">$${fm(u[2])}</td><td class="r">$${fm(u[3])}</td><td>${esc(dlab(u[4]))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">La UMA de cada año entra en vigor el 1 de febrero; en enero sigue la del año anterior. Mensual = diario × 30.4; anual = mensual × 12. Fuente: comunicados del <a href="${esc(IND.fuentes.uma)}">INEGI</a>.</p>`;
+  const c=()=>{const u=U.find(x=>x[0]==$('#uy').value),n=parseFloat(($('#un').value||'0').replace(/[^\d.]/g,''))||0;$('#ur').innerHTML=`<div><b>$${fm(n*u[1])}</b><span>${fm(n,2)} UMA diaria ${u[0]}</span></div><div><b style="font-size:24px">$${fm(n*u[2])}</b><span>mensual</span></div><div><b style="font-size:24px">$${fm(n*u[3])}</b><span>anual</span></div>`};
+  $('#un').oninput=c;$('#uy').oninput=c;c();
+}
+function indSM(){
+  const S=IND.sm,t=todayISO(),cur=S.filter(x=>x[0]<=t).pop(),nx=S.find(x=>x[0]>t),P=IND.prof,yrs=Object.keys(P).sort().reverse(),py=String(+cur[0].slice(0,4));
+  $('#ib').innerHTML=`<div class="calc"><div class="big"><div><b>$${fm(cur[1])}</b><span>General diario, vigente desde ${esc(dlab(cur[0]))}</span></div><div><b>$${fm(cur[2])}</b><span>Zona Libre de la Frontera Norte</span></div>${nx?`<div><b style="font-size:24px">$${fm(nx[1])} · $${fm(nx[2])}</b><span>Desde ${esc(dlab(nx[0]))} (general · frontera)</span></div>`:''}</div></div>
+  <h3 class="ui" style="font-size:16px">Histórico</h3><div class="scroll"><table class="t"><thead><tr><th>Vigente desde</th><th class="r">General</th><th class="r">Frontera Norte</th></tr></thead><tbody>${S.slice().reverse().map(x=>`<tr><td>${esc(dlab(x[0]))}</td><td class="r">$${fm(x[1])}</td><td class="r">${x[2]?'$'+fm(x[2]):'—'}</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="ui" style="font-size:16px">Salarios mínimos profesionales</h3><div class="calc"><label>Año<select id="py">${yrs.map(y=>`<option ${y===py?'selected':''}>${y}</option>`).join('')}</select></label><label>Filtrar oficio<input id="pf" placeholder="Ej. chofer"></label></div>
+  <div class="scroll"><table class="t"><thead><tr><th>#</th><th>Profesión, oficio o trabajo especial</th><th class="r">Frontera Norte</th><th class="r">Resto del país</th></tr></thead><tbody id="pt2"></tbody></table></div>
+  <p class="note">Montos diarios en pesos. Antes de 2019 había un solo salario mínimo general. Fuente: tablas de la <a href="${esc(IND.fuentes.sm)}">CONASAMI</a>.</p>`;
+  const d=()=>{const f=fold($('#pf').value);$('#pt2').innerHTML=(P[$('#py').value]||[]).filter(r=>!f||fold(r[1]).includes(f)).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="r">$${fm(r[2])}</td><td class="r">$${fm(r[3])}</td></tr>`).join('')};
+  $('#py').oninput=d;$('#pf').oninput=d;d();
+}
+function indUMI(){
+  const U=IND.umi,cur=U[U.length-1];
+  $('#ib').innerHTML=`<div class="calc"><div class="big"><div><b>$${fm(cur[1])}</b><span>UMI diaria ${cur[0]}</span></div><div><b style="font-size:24px">$${fm(cur[1]*30.4)}</b><span>Mensual (× 30.4)*</span></div></div></div>
+  <div class="scroll"><table class="t"><thead><tr><th>Año</th><th class="r">Diaria</th><th>Vigente desde</th><th>Fuente</th></tr></thead><tbody>${U.slice().reverse().map(u=>`<tr><td>${u[0]}</td><td class="r">$${fm(u[1])}</td><td>${esc(dlab(u[2]))}</td><td>${esc(u[3])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">La UMI se usa para actualizar los créditos del INFONAVIT denominados en veces salario mínimo. El portal del <a href="${esc(IND.fuentes.umi)}">INFONAVIT</a> no se pudo consultar directamente desde aquí; estos valores vienen de su comunicado según lo reportan IDC y Deloitte. Verifica en el portal antes de usarlos. *Mensual calculado por esta app.</p>`;
+}
+
+// ---------- catálogos SAT ----------
+let CIX=null,CDATA={},CSEL='',CQ='',CLIM=60;
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('catFav')||'[]')}catch(e){}
+const favs=()=>CIX?FAV.map(id=>CIX.catalogos.find(c=>c.id===id)).filter(Boolean):[];
+function togFav(id){FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[...FAV,id];try{localStorage.setItem('catFav',JSON.stringify(FAV))}catch(e){}}
+const ckey=(c,r)=>r[c.key]||r.find(Boolean)||'';
+function cdesc(c,r){const i=c.cols.findIndex((n,j)=>j!==c.key&&/^(descripci|nombre|tipo de|derecho de paso|remolque|nombre de la cuenta)/i.test(n));return r[i>=0?i:(c.key===0?1:0)]||''}
+async function catData(id,onp){if(CDATA[id])return CDATA[id];const c=CIX.catalogos.find(x=>x.id===id);const d=await getJSON('data/cat/'+c.file,onp);d.F=d.rows.map(r=>fold(r.join(' ')));return CDATA[id]=d}
+async function showCatPage(file){
+  if(!CIX)CIX=await getJSON('data/cat/index.json');
+  const c=file?CIX.catalogos.find(x=>x.file===file+'.json'):null;CSEL=c?c.id:'';nav();
+  out.innerHTML=`<p class="crumb"><a href="#catalogos">Catálogos SAT</a>${c?' › '+esc(c.group):''}</p><h2>${c?esc(c.nombre||c.title):'Catálogos SAT'}${c?` <button id="fav" class="fav${FAV.includes(c.id)?' on':''}" aria-pressed="${FAV.includes(c.id)}">${FAV.includes(c.id)?'★ En favoritos':'☆ Agregar a favoritos'}</button>`:''}</h2><p class="meta">${c?esc(c.group)+' · '+c.n.toLocaleString('es-MX')+' claves':'CFDI 4.0, pagos, nómina, Carta Porte, comercio exterior y código agrupador de cuentas'}</p><div id="ib"></div>`;
+  const fb=$('#fav');if(fb)fb.onclick=()=>{togFav(c.id);const on=FAV.includes(c.id);fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);fb.textContent=on?'★ En favoritos':'☆ Agregar a favoritos';nav()};
+  await showCat();
+}
+async function showCat(){
+  if(!CIX)CIX=await getJSON('data/cat/index.json');
+  const G=[...new Set(CIX.catalogos.map(c=>c.group))];
+  $('#ib').innerHTML=`<div class="catbar"><input id="cq" type="search" placeholder="Clave o descripción: honorarios, 84111500, transferencia, G03, bancos…" value="${esc(CQ)}" aria-label="Buscar en catálogos" autocomplete="off"><select id="cs" aria-label="Catálogo"><option value="">Todos los catálogos</option>${favs().length?'<optgroup label="★ Favoritos">'+favs().map(c=>`<option value="${esc(c.id)}">${esc(c.nombre||c.id)}</option>`).join('')+'</optgroup>':''}${G.map(g=>`<optgroup label="${esc(g)}">${CIX.catalogos.filter(c=>c.group===g).map(c=>`<option value="${esc(c.id)}" ${c.id===CSEL?'selected':''}>${esc(c.nombre||c.id)}</option>`).join('')}</optgroup>`).join('')}</select></div><div id="cmsg" class="meta"></div><div class="prog" id="cpg" hidden><i></i></div><div id="cres"></div>
+  <p class="note">Fuente: catálogos oficiales del SAT para el CFDI 4.0 (Anexo 20, versión publicada el 04-12-2026), nómina 1.2, recepción de pagos 2.0, Carta Porte 3.1 y comercio exterior 2.0, y el código agrupador del Anexo 24 de la RMF 2026. En "Todos los catálogos" la búsqueda omite los catálogos de direcciones y pedimentos por su tamaño; elígelos en la lista para consultarlos.</p>`;
+  let t;$('#cq').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{CQ=$('#cq').value.trim();CLIM=60;catRun()},250)});
+  $('#cs').addEventListener('change',()=>{const c=CIX.catalogos.find(x=>x.id===$('#cs').value);CLIM=60;CQ='';location.hash=c?'cat-'+c.file.replace('.json',''):'catalogos'});
+  catRun();
+}
+function catCard(c,r){
+  const k=ckey(c,r),d=cdesc(c,r);const extra=[];const det=[];
+  c.cols.forEach((n,i)=>{const v=r[i];if(!v||i===c.key||v===d)return;det.push([n,v]);if(extra.length<4&&!/fecha|vigencia|similares|patr[oó]n|nota/i.test(n)&&String(v).length<40)extra.push(`${n.replace(/^c_/,'')}: ${v}`)});
+  return `<div class="cr"><div class="k">${esc(k)}</div><div class="d">${esc(d)}<small>${esc(c.nombre||c.id)} · ${esc(c.group)}</small></div><button class="cp" data-k="${esc(k)}">Copiar</button>${extra.length?`<div class="x">${extra.map(e=>`<span>${esc(e)}</span>`).join('')}</div>`:''}${det.length>extra.length?`<details><summary>Ver todos los datos</summary><dl>${det.map(([n,v])=>`<dt>${esc(n)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`:''}</div>`;
+}
+async function catRun(){
+  const box=$('#cres'),msg=$('#cmsg'),pg=$('#cpg');if(!box)return;
+  const SYN={resico:'simplificado de confianza',rif:'incorporacion fiscal',honorarios:'honorarios',aguinaldo:'aguinaldo'};
+  let q=fold(CQ);q=q.split(/\s+/).map(w=>SYN[w]&&SYN[w]!==w?SYN[w]:w).join(' ');const words=q.split(/\s+/).filter(Boolean);
+  if(!CSEL&&!words.length){
+    msg.textContent=`${CIX.catalogos.length} catálogos · ${CIX.catalogos.reduce((a,c)=>a+c.n,0).toLocaleString('es-MX')} claves`;
+    const G=[...new Set(CIX.catalogos.map(c=>c.group))],FV=favs();
+    box.innerHTML=(FV.length?`<h3 class="ui" style="font-size:16px;margin:14px 0 0">★ Favoritos</h3><div class="cgl">${FV.map(c=>`<button data-c="${esc(c.id)}">${esc(c.nombre||c.id)}<small>${esc(c.group)} · ${c.n.toLocaleString('es-MX')} claves</small></button>`).join('')}</div>`:`<p class="meta">Abre un catálogo y toca “☆ Agregar a favoritos” para tenerlo aquí arriba.</p>`)+G.map(g=>`<h3 class="ui" style="font-size:16px;margin:14px 0 0">${esc(g)}</h3><div class="cgl">${CIX.catalogos.filter(c=>c.group===g).map(c=>`<button data-c="${esc(c.id)}">${esc(c.nombre||c.id)}<small>${c.n.toLocaleString('es-MX')} claves</small></button>`).join('')}</div>`).join('');
+    box.querySelectorAll('.cgl button').forEach(b=>b.onclick=()=>{const c=CIX.catalogos.find(x=>x.id===b.dataset.c);CQ='';location.hash='cat-'+c.file.replace('.json','')});return}
+  const ids=CSEL?[CSEL]:CIX.catalogos.filter(c=>c.search).map(c=>c.id);
+  const need=ids.filter(i=>!CDATA[i]);
+  if(need.length){const tot=CIX.catalogos.filter(c=>need.includes(c.id)).reduce((a,c)=>a+c.bytes,0);const got={};pg.hidden=false;msg.textContent='Cargando catálogos…';
+    await Promise.all(need.map(i=>catData(i,n=>{got[i]=n;pg.firstElementChild.style.width=Math.min(100,Object.values(got).reduce((a,b)=>a+b,0)/tot*100)+'%'})));pg.hidden=true}
+  if(fold($('#cq')?.value.trim()||'')!==fold(CQ))return;
+  const res=[];
+  for(const id of ids){const c=CIX.catalogos.find(x=>x.id===id),d=CDATA[id];
+    d.rows.forEach((r,i)=>{if(words.length&&!words.every(w=>d.F[i].includes(w)))return;let s=0;const k=fold(ckey(c,r)),ds=fold(cdesc(c,r));
+      if(words.length){if(k===q)s+=1000;else if(k.startsWith(q))s+=300;for(const w of words){if(ds.includes(w))s+=20;if(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(ds))s+=10;if(ds.startsWith(w))s+=25}if(s>0&&c.n<=300)s+=45;else if(s>0&&c.n<=3000)s+=15;s-=ds.length/200}
+      res.push([s,c,r])})}
+  if(words.length)res.sort((a,b)=>b[0]-a[0]);
+  if(!CSEL&&words.length){
+    // resumen por catálogo: el usuario elige en cuál ver los resultados
+    const by=new Map();for(const [sc,c,r] of res){if(!by.has(c.id))by.set(c.id,{c,n:0,best:sc,top:r});const o=by.get(c.id);o.n++}
+    const L=[...by.values()].sort((a,b)=>b.best-a.best);
+    msg.textContent=`${res.length.toLocaleString('es-MX')} resultados en ${L.length} catálogo${L.length===1?'':'s'}. Elige uno para ver sus resultados.`;
+    box.innerHTML=L.length?`<div class="cgl cgs">${L.map(o=>`<button data-c="${esc(o.c.id)}"><b>${esc(o.c.nombre||o.c.id)}</b> · ${o.n.toLocaleString('es-MX')} resultado${o.n===1?'':'s'}<small>${esc(o.c.group)}</small><small class="ej">Ej. ${esc(ckey(o.c,o.top))} · ${esc(cdesc(o.c,o.top).slice(0,70))}</small></button>`).join('')}</div>`:'<p class="empty">Sin resultados. Prueba con menos palabras.</p>';
+    box.querySelectorAll('.cgs button').forEach(b=>b.onclick=()=>{const c=CIX.catalogos.find(x=>x.id===b.dataset.c);CLIM=60;location.hash='cat-'+c.file.replace('.json','')});
+    return;
+  }
+  const c0=CSEL&&CIX.catalogos.find(x=>x.id===CSEL);
+  msg.textContent=(c0?`${c0.nombre||c0.title} · `:'')+`${res.length.toLocaleString('es-MX')} ${words.length?'resultados':'claves'}`+(res.length>CLIM?` · mostrando ${CLIM}`:'');
+  box.innerHTML=`<div class="crs">${res.slice(0,CLIM).map(([,c,r])=>catCard(c,r)).join('')}</div>`+(res.length>CLIM?`<button id="cmore" class="ui" style="min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">Mostrar más</button>`:'')+(res.length?'':'<p class="empty">Sin resultados. Prueba con menos palabras o con otro catálogo.</p>');
+  $('#cmore')&&($('#cmore').onclick=()=>{CLIM+=200;catRun()});
+}
+out.addEventListener('click',async e=>{const b=e.target.closest('.cr .cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.k);b.textContent='Copiada'}catch(_){b.textContent=b.dataset.k}setTimeout(()=>b.textContent='Copiar',1600)});
+
+// ---------- buscar en la página ----------
+let FFM=[],FFI=-1;
+function ffClear(){for(const m of document.querySelectorAll('mark.ff')){const p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()}FFM=[];FFI=-1}
+function ffRoot(){return $('#pop').classList.contains('on')?$('#pop .box'):$('#view')}
+function ffRun(){
+  ffClear();const q=fold($('#ffi').value.trim());if(q.length<2){$('#ffc').textContent='0/0';return}
+  const w=document.createTreeWalker(ffRoot(),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,select,option,#ff,svg')||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){const t=n.nodeValue;let f='',map=[];for(let i=0;i<t.length;i++){const c=fold(t[i]);for(const ch of c){f+=ch;map.push(i)}}
+    const hits=[];let p=-1;while((p=f.indexOf(q,p+1))>-1&&hits.length<500){hits.push([map[p],map[p+q.length-1]+1]);p+=q.length-1}
+    if(!hits.length)continue;
+    const frag=document.createDocumentFragment();let last=0;
+    for(const [a,b] of hits){if(a<last)continue;frag.append(t.slice(last,a));const m=document.createElement('mark');m.className='ff';m.textContent=t.slice(a,b);frag.append(m);FFM.push(m);last=b}
+    frag.append(t.slice(last));n.parentNode.replaceChild(frag,n)}
+  FFI=FFM.length?0:-1;ffGo(0);
+}
+function ffGo(d){
+  if(!FFM.length){$('#ffc').textContent='0/0';return}
+  FFM[FFI]?.classList.remove('cur');FFI=(FFI+d+FFM.length)%FFM.length;const m=FFM[FFI];m.classList.add('cur');
+  m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('#ffc').textContent=`${FFI+1}/${FFM.length}`;
+}
+function ffOpen(){$('#ff').hidden=false;$('#ffb').hidden=true;const i=$('#ffi');i.focus();i.select();if(i.value)ffRun()}
+function ffClose(){ffClear();$('#ff').hidden=true;$('#ffb').hidden=false}
+let fft;$('#ffi').addEventListener('input',()=>{clearTimeout(fft);fft=setTimeout(ffRun,200)});
+$('#ffi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!FFM.length)ffRun();else ffGo(e.shiftKey?-1:1)}else if(e.key==='Escape'){e.preventDefault();ffClose()}});
+$('#ffn').onclick=()=>ffGo(1);$('#ffp').onclick=()=>ffGo(-1);$('#ffx').onclick=ffClose;$('#ffb').onclick=ffOpen;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='f'){e.preventDefault();ffOpen()}},true);
+new MutationObserver(()=>{if(!$('#ff').hidden&&FFM.length&&!FFM[0].isConnected){FFM=[];FFI=-1;$('#ffc').textContent='0/0'}}).observe($('#out'),{childList:true});
+
+// ---------- popup ----------
+const PST=[];
+async function openPop(id,push=true){
+  const [c,k]=id.split('|');const pop=$('#pop');
+  if(push)PST.push(id);
+  $('#pback').hidden=PST.length<2;
+  $('#pt').innerHTML='Cargando…';$('#pbody').innerHTML='';$('#pfoot').innerHTML='';
+  pop.classList.add('on');document.body.style.overflow='hidden';
+  try{
+    const d=await law(c),i=d.pos[k],it=d.items[i];
+    $('#pt').innerHTML=`${esc(d.kind==='regla'?'Regla '+it.n:d.kind==='decreto'?it.n:'Artículo '+it.n)} ${esc(c)}<small>${esc(it.t||d.name)}</small>`;
+    $('#pbody').innerHTML=paras(it.x,'',it.l)+(it.r?`<p class="n" style="text-align:left">Referencias: ${rich(it.r,it.lr)}</p>`:'');
+    $('#pbody').scrollTop=0;pop.scrollTop=0;
+    $('#pfoot').innerHTML=`<a href="#${c}-i${i}">Abrir con concordancias</a>`;
+    $('#px').focus();
+  }catch(e){$('#pt').textContent='No se pudo cargar este artículo.'}
+}
+function closePop(){$('#pop').classList.remove('on');document.body.style.overflow='';PST.length=0}
+$('#px').onclick=closePop;
+$('#pback').onclick=()=>{PST.pop();openPop(PST[PST.length-1],false)};
+$('#pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop();const a=e.target.closest('a.cx');if(a){e.preventDefault();openPop(a.dataset.id)}else if(e.target.closest('#pfoot a'))closePop()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ff').hidden&&$('#pop').classList.contains('on'))closePop()});
+out.addEventListener('click',e=>{const a=e.target.closest('a.cx,text[data-id]');if(a){e.preventDefault();PST.length=0;openPop(a.dataset.id)}});
+
+// ---------- routing ----------
+let HL='';const HST=[];let GOINGBACK=false;
+function hashName(h){if(!h)return 'Inicio';if(h==='preguntar')return 'Pregúntale';if(h==='catalogos')return 'Catálogos SAT';if(h.startsWith('cat-'))return (CIX&&CIX.catalogos.find(x=>x.file===h.slice(4)+'.json')?.nombre)||'Catálogos SAT';if(h==='buscar')return MODE==='fin'?'Búsqueda en Indicadores':'Búsqueda';if(/^(calculadoras|indicadores|financiero)$/.test(h))return 'Indicadores';if(h.startsWith('fin-'))return FINT[h.slice(4)]||'Indicadores';let m;
+  if(m=h.match(/^([A-Za-z][A-Za-z0-9]*)-i(\d+)$/)){const d=LAW[m[1]];const it=d&&d.items[+m[2]];return it?label(m[1],it.k):m[1]}
+  return BY[h]?.name||h}
+function backBar(h){
+  if(!GOINGBACK&&HST[HST.length-1]!==h)HST.push(h);GOINGBACK=false;
+  if(HST.length>60)HST.splice(0,HST.length-60);
+  let prev=HST.length>1?HST[HST.length-2]:null;
+  if(prev==null&&h){const m=h.match(/^([A-Za-z][A-Za-z0-9]*)-i\d+$/);prev=m?m[1]:''}
+  $('#bk').hidden=!h;
+  if(h){$('#bkl').textContent='a '+hashName(prev);$('#bkb').onclick=()=>{if(HST.length>1)HST.pop();else HST.length=0;GOINGBACK=HST.length>0;location.hash=prev||'';if(!prev)route()}}
+}
+async function route(){
+  if($('#pop').classList.contains('on'))closePop();
+  const h=decodeURIComponent(location.hash.slice(1));nav();backBar(h);
+  try{
+    if(!h){home();return}
+    if(h==='catalogos'||h==='fin-cat'){await showCatPage('');return}
+    if(h.startsWith('cat-')){await showCatPage(h.slice(4));return}
+    if(h==='calculadoras'||h==='indicadores'||h==='financiero'||h.startsWith('nif-')||h==='fin-nif'){await showInd('tc');return}
+    {const fm2=h.match(/^fin-(tc|mon|inpc|uma|sm|umi|cat)$/);if(fm2){await showInd(fm2[1]==='mon'?'tc':fm2[1]);return}}
+    if(h==='preguntar'){location.hash='';return}
+    if(h==='buscar'){if(!LASTQ){home();return}if(MODE==='fin')doFinSearch(LASTQ);else doSearch(LASTQ);return}
+    let m;
+    if(m=h.match(/^([A-Za-z][A-Za-z0-9]*)-i(\d+)$/)){await showItem(m[1],+m[2],HL);HL='';return}
+    if(m=h.match(/^([A-Za-z][A-Za-z0-9]*)-x(.+)$/)){const d=await law(m[1]);const i=d.pos[fromKey(m[2])];if(i!=null){history.replaceState(null,'',`#${m[1]}-i${i}`);await showItem(m[1],i);return}}
+    if(BY[h]){await showLaw(h);return}
+    home();
+  }catch(e){out.innerHTML='<p class="empty">No se pudo cargar. Revisa tu conexión e intenta de nuevo.</p>'}
+}
+addEventListener('hashchange',route);
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)search(q)});
+document.querySelectorAll('.hint button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.q;search(b.dataset.q)});
+$('#lawsel').addEventListener('change',e=>{location.hash=e.target.value});
+out.addEventListener('click',e=>{const a=e.target.closest('a[data-hl]');if(a)HL=a.dataset.hl.split(/\s+/)[0]});
+
+(async()=>{
+  try{const dk=await claude.use('desktop');const b=$('#inst');if(dk&&dk.install&&!dk.fs){const st=await dk.install.state();
+    if(st==='available'){b.hidden=false;b.onclick=async()=>{try{await dk.install.request();b.textContent='Instalada'}catch(e){b.textContent='No se pudo instalar'}}}
+    else if(st==='installed'&&dk.install.open){b.hidden=false;b.textContent='Abrir app de escritorio';b.onclick=()=>dk.install.open()}}}catch(e){}
+})();
+(async()=>{
+  try{
+    [IDX,REFS]=await Promise.all([getJSON('data/index.json'),getJSON('data/refs.json')]);
+    IDX.forEach(d=>BY[d.code]=d);
+    for(const [a,bs] of Object.entries(REFS))for(const b of bs)(INC[b]??=[]).push(a);
+    $('#stat').textContent=`${IDX.length} ordenamientos · ${IDX.reduce((a,d)=>a+d.count,0).toLocaleString('es-MX')} artículos y reglas`;
+    route();
+  }catch(e){out.innerHTML='<p class="empty">No se pudo cargar el índice. Recarga la página.</p>'}
+})();
+}
+</script>
+</body>
+</html>

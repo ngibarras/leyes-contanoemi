@@ -1,0 +1,36 @@
+name: Actualizar indicadores
+
+on:
+  schedule:
+    # Lunes a viernes, 13:47 hora del centro de México (19:47 UTC)
+    - cron: "47 19 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install pandas openpyxl
+      - name: Tipo de cambio FIX, INPC, UMA, salarios mínimos y UMI
+        run: python3 tools/actualizar_indicadores.py data/indicadores.json tools/valores_anuales.json
+      - name: Otras monedas
+        run: python3 tools/actualizar_monedas.py data/monedas.json
+      - name: Guardar cambios
+        run: |
+          git config user.name "Actualizador Conta Noemí"
+          git config user.email "hola@contanoemi.mx"
+          git add data/indicadores.json data/monedas.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Indicadores al $(date -u +%Y-%m-%d)"
+            git push
+          fi
