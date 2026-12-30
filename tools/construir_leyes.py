@@ -260,7 +260,7 @@ def parse_rules(code, f):
             # title = trailing lines of buf that form the epigraph
             title = ''
             while buf and not buf[-1]: buf.pop()
-            if buf and not REFLINE.match(buf[-1]) and len(buf[-1]) < 200:
+            if buf and not REFLINE.match(buf[-1]) and len(buf[-1]) < 500:
                 title = buf.pop()
                 while buf and buf[-1] and re.match(r'^[a-záéíóúñ(]', title) and not re.search(r'[.:;,]$', buf[-1]) and len(title) + len(buf[-1]) < 230:
                     title = buf.pop() + ' ' + title
@@ -280,7 +280,7 @@ def parse_rules(code, f):
             if lvl == 'titulo': heads.pop('capitulo', None); heads.pop('seccion', None)
             if lvl == 'capitulo': heads.pop('seccion', None)
             i += 1; continue
-        if started: buf.append(s)
+        buf.append(s)
         i += 1
     flush()
     seen = collections.Counter()
@@ -366,7 +366,7 @@ def cites_in_refline(r, code=None, spans=None):
     out = set()
     spans = spans if spans is not None else []
     cur = None
-    alias = {'Ley': 'LA', 'Reglamento': 'RLA'} if code == 'RGCE' else ({'LIF': 'LIF2026'} if code == 'RMF' else {})
+    alias = {'Ley': 'LA', 'Reglamento': 'RLA'} if code == 'RGCE' else ({'LIF': 'LIF2027'} if code == 'RMF' else {})
     for tm in re.finditer(r'[^,\s]+', r):
         tok = tm.group()
         if re.match(r'^[A-Za-z]+$', tok):

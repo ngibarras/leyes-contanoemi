@@ -95,9 +95,11 @@ def main():
         for code, carpeta, titulo, etiqueta in (('RMF', 'rmf', 'Resolución Miscelánea Fiscal', 'RM'),
                                                 ('RGCE', 'rgce', 'Reglas Generales de Comercio Exterior', 'RM')):
             actual = fuentes.get(code, {}).get('url') or idx[code]['url']
-            m = re.search(r'documentos(\d{4})', actual)
+            m = re.search(r'documentos(\d{4})', actual) or re.search(r'(20\d\d)', fuentes.get(code, {}).get('name') or idx[code]['name'])
             if m and m.group(1) != anio:
-                continue  # año nuevo: se avisa, la carga inicial del año la hace Claude
+                continue  # año distinto: la carga inicial del año la hace Claude
+            if 'dof.gob.mx' in actual:
+                actual = 'dof'  # cargada del DOF: cualquier compilado del año es más nuevo
             comp = sorted(set(re.findall(rf'href="(documentos{anio}/{carpeta}/compiladas/[^"]+\.pdf)"', pag)))
             comp = [c for c in comp if 'anexo' not in c.lower()]
             if not comp:

@@ -96,19 +96,21 @@ def main():
             d = next((x for x in laws if x['code'] == code), None)
             if not d:
                 continue
-            m2 = re.search(r'documentos(\d{4})', d.get('url', ''))
+            m2 = re.search(r'documentos(\d{4})', d.get('url', '')) or re.search(r'(20\d\d)', d.get('name', ''))
             anio_app = int(m2.group(1)) if m2 else None
             if anio and anio_app and anio > anio_app:
                 avisos.append({'id': f'{code}-{anio}', 'code': code, 'nombre': d['name'], 'tipo': 'nueva',
                                'mensaje': f"El SAT ya publicó la {code} para {anio}; en la app está la de {anio_app}. La carga del año nuevo hay que pedírsela a Claude.",
                                'url': f'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce{anio}.html'})
                 continue
+            if anio and anio_app and anio_app > anio:
+                continue
             comp = sorted(set(re.findall(rf'href="(documentos{anio}/{carpeta}/compiladas/[^"]+\.pdf)"', pagina)))
             comp = [c for c in comp if 'anexo' not in c.lower()]
             if not comp:
                 continue
             nueva = max(comp, key=lambda c: num_mod(c.rsplit('/', 1)[-1]))
-            cargado = d['url'].rsplit('/', 1)[-1]
+            cargado = 'dof' if 'dof.gob.mx' in d['url'] else d['url'].rsplit('/', 1)[-1]
             if num_mod(nueva.rsplit('/', 1)[-1]) > num_mod(cargado):
                 n = num_mod(nueva.rsplit('/', 1)[-1])
                 avisos.append({'id': f'{code}-{anio}-RM{n}', 'code': code, 'nombre': d['name'], 'tipo': 'modificacion',
