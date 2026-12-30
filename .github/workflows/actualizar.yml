@@ -2,13 +2,19 @@ name: Actualizar indicadores, leyes y avisos
 
 on:
   schedule:
-    # Lunes a viernes, 13:47 hora del centro de México (19:47 UTC)
-    - cron: "47 19 * * 1-5"
+    # Todos los días, 3 veces: 7:17, 13:17 y 19:17 hora de Mazatlán (14:17, 20:17 y 02:17 UTC)
+    - cron: "17 14 * * *"
+    - cron: "17 20 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
   issues: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
 
 jobs:
   actualizar:
