@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-30 20:58",
+ "revisado": "2026-12-30 21:34",
  "avisos": [
   {
    "id": "LIEPS-2025-12-22",
@@ -36,24 +36,6 @@
    "mensaje": "Ley de los Impuestos Generales de Importación y de Exportación: hay una publicación en el DOF del 13/10/2026 que la Cámara de Diputados todavía no integra al texto vigente (la app tiene el texto con reforma del 29/12/2025). Se cargará sola en cuanto la Cámara lo publique.",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf",
    "detectado": "2026-12-24"
-  },
-  {
-   "id": "RMF-2027",
-   "code": "RMF",
-   "nombre": "Resolución Miscelánea Fiscal 2026 (compilada a la 3a. modificación)",
-   "tipo": "nueva",
-   "mensaje": "El SAT ya publicó la RMF para 2027; en la app está la de 2026. La carga del año nuevo hay que pedírsela a Claude.",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2027.html",
-   "detectado": "2026-12-30"
-  },
-  {
-   "id": "RGCE-2027",
-   "code": "RGCE",
-   "nombre": "Reglas Generales de Comercio Exterior 2026 (compiladas a la 4a. modificación)",
-   "tipo": "nueva",
-   "mensaje": "El SAT ya publicó la RGCE para 2027; en la app está la de 2026. La carga del año nuevo hay que pedírsela a Claude.",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2027.html",
-   "detectado": "2026-12-30"
   }
  ],
  "errores": []
