@@ -253,7 +253,10 @@ def parse_rules(code, f):
     i = 0
     while i < len(L):
         s = L[i]
-        if started and TRANS.match(s) and i > LASTACC: break
+        if started and TRANS.match(s) and i > LASTACC:
+            flush(); cur = None; buf = []
+            items.extend(parse_trans_rules(L[i + 1:]))
+            break
         m = RULE.match(s)
         if m and i not in ACC: m = None
         if m:
@@ -288,6 +291,37 @@ def parse_rules(code, f):
         seen[it['k']] += 1
         if seen[it['k']] > 1: it['k'] += f'~{seen[it["k"]]}'
     return items
+
+UNI = {'Primero':1,'Segundo':2,'Tercero':3,'Cuarto':4,'Quinto':5,'Sexto':6,'Séptimo':7,'Octavo':8,'Noveno':9}
+DEC = {'Décimo':10,'Vigésimo':20,'Trigésimo':30,'Cuadragésimo':40,'Quincuagésimo':50}
+TORD = re.compile(r'^((?:Décimo|Vigésimo|Trigésimo|Cuadragésimo|Quincuagésimo)(?:\s+(?:Primero|Segundo|Tercero|Cuarto|Quinto|Sexto|Séptimo|Octavo|Noveno))?|Primero|Segundo|Tercero|Cuarto|Quinto|Sexto|Séptimo|Octavo|Noveno|Único)\.\s*-?\s*(.*)$')
+def ord_num(w):
+    if w == 'Único': return 1
+    p = w.split()
+    return DEC.get(p[0], 0) + (UNI.get(p[1], 0) if len(p) > 1 else 0) if p[0] in DEC else UNI.get(p[0], 0)
+
+def parse_trans_rules(L):
+    # transitorios de RMF/RGCE: Primero., Segundo., ... Décimo Primero. (a veces partido en dos líneas)
+    J = []
+    for s in L:
+        if J and J[-1] in DEC and TORD.match(J[-1] + ' ' + s): J[-1] = J[-1] + ' ' + s; continue
+        if s in DEC and J and False: pass
+        J.append(s)
+    out, cur, buf, last = [], None, [], 0
+    def fl():
+        if cur is not None:
+            while buf and not buf[-1]: buf.pop()
+            cur['x'] = reflow(buf); out.append(cur)
+    for s in J:
+        if re.match(r'^(Atentamente|Ciudad de México, a)', s): break
+        m = TORD.match(s)
+        if m and ord_num(m.group(1)) == last + 1:
+            fl(); last += 1
+            cur = {'n': 'Transitorio ' + m.group(1), 'k': f'T{last}', 't': '', 'h': 'Transitorios'}
+            buf = [m.group(2)]; continue
+        if cur is not None: buf.append(s)
+    fl()
+    return out
 
 # ---------------- citations ----------------
 def find_desig(span, code, kind, parent):

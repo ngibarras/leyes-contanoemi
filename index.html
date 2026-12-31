@@ -80,6 +80,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 #ai,#inst{display:none!important}
 #gate{position:fixed;inset:0;z-index:80;background:#1a33a0;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #gate.on{display:flex}
+html.cnlock,html.cnlock body{overflow:hidden!important}html.cnlock body>*:not(#gate):not(script){display:none!important}
 #gate .gbox{background:#f5f0e6;color:#1a33a0;border-radius:24px;max-width:440px;width:100%;padding:24px 22px;border:2px solid #d0df32}
 #gate h2{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;line-height:1.15;margin:6px 0 8px}
 #gate .gk{font-family:Pacifico,cursive;font-size:22px;color:#1a33a0}
@@ -904,7 +905,11 @@ out.addEventListener('click',e=>{const a=e.target.closest('a[data-hl]');if(a)HL=
  const g=document.getElementById('gate');
  const esConsulta=h=>/-i\d|-x|^buscar$|^cat-|^fin-/.test(h);
  function revisar(){if(get('cnReg')==='1')return;const h=location.hash.slice(1);if(!esConsulta(h))return;
-   const n=(+get('cnCons')||0)+1;set('cnCons',String(n));if(n>LIM){g.classList.add('on');setTimeout(()=>document.getElementById('gnom').focus(),50)}}
+   const n=(+get('cnCons')||0)+1;set('cnCons',String(n));if(n>LIM)bloquear()}
+ const out=document.getElementById('out');
+ function vaciar(){if(document.documentElement.classList.contains('cnlock')&&out&&out.childNodes.length&&!(out.childNodes.length===1&&out.firstChild.id==='cnl'))out.innerHTML='<p id="cnl" class="ui">Regístrate para seguir consultando.</p>'}
+ function bloquear(){document.documentElement.classList.add('cnlock');g.classList.add('on');vaciar();setTimeout(()=>document.getElementById('gnom').focus(),50)}
+ if(out)new MutationObserver(vaciar).observe(out,{childList:true,subtree:true});
  window.addEventListener('hashchange',revisar);revisar();
  document.getElementById('gform').addEventListener('submit',async e=>{e.preventDefault();
    const nom=document.getElementById('gnom').value.trim(),tel=document.getElementById('gtel').value.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,''),ok=document.getElementById('gok').checked,err=document.getElementById('gerr');
@@ -912,7 +917,7 @@ out.addEventListener('click',e=>{const a=e.target.closest('a[data-hl]');if(a)HL=
    if(m){err.textContent=m;err.style.display='block';return}
    err.style.display='none';const b=document.getElementById('gbtn');b.disabled=true;b.textContent='Guardando…';
    try{await fetch(URL_REG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nombre:nom,whatsapp:tel,pagina:location.hash.slice(1)||'inicio'})})}catch(_){}
-   set('cnReg','1');g.classList.remove('on');b.disabled=false;b.textContent='Seguir consultando'});
+   set('cnReg','1');g.classList.remove('on');document.documentElement.classList.remove('cnlock');b.disabled=false;b.textContent='Seguir consultando';window.dispatchEvent(new HashChangeEvent('hashchange'))});
 })();
 </script>
 </body>
