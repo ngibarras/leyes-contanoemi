@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-30 21:34",
+ "revisado": "2026-12-31 03:04",
  "avisos": [
   {
    "id": "LIEPS-2025-12-22",
@@ -38,5 +38,7 @@
    "detectado": "2026-12-24"
   }
  ],
- "errores": []
+ "errores": [
+  "No se pudo revisar el SAT: Command '['curl', '-sSL', '-m', '120', '-A', 'Mozilla/5.0', 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/index.html']' returned non-zero exit status 6."
+ ]
 }
